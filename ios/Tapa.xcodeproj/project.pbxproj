@@ -1,0 +1,1090 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D4CF581451C503B2A36FE7 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E0ECB35F03EFB7071606FA /* Engine.swift */; };
+		02631112F5231C7FADD23FC7 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A78F7ADE4EF92DE3759C82 /* Store.swift */; };
+		0404E5EF5828200DA1F65FF7 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A92EC194530041BD8100F3 /* ReportContext.swift */; };
+		073B84318F1E9D8EE1C23FE6 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A78F7ADE4EF92DE3759C82 /* Store.swift */; };
+		08D4EDAEDEC832EDF9371751 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A92EC194530041BD8100F3 /* ReportContext.swift */; };
+		0C922767B0C51B6AD599785D /* LockIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877E65C324807B20C0F077C2 /* LockIntent.swift */; };
+		0CC31E25AE325AEC6916398C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4AFA958AD5809D0766B6F6D /* Localizable.strings */; };
+		0F90F91373FC00145090BEBA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4AFA958AD5809D0766B6F6D /* Localizable.strings */; };
+		142A7C93E409AD5C1C243BA5 /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDE86FC505C1EE56FF673740 /* AppsView.swift */; };
+		1BB07A9BF966030A0678E362 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A78F7ADE4EF92DE3759C82 /* Store.swift */; };
+		206D3FE4CA6F648A1EBB0E40 /* TapaReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F1EA447BC4CFE17002B81A /* TapaReport.swift */; };
+		22C24F7E7093BA8B6868D8ED /* DotMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F484D52EC30E324D8E01FE /* DotMatrix.swift */; };
+		26126ED2ABDCB9FB9004EA8F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4AFA958AD5809D0766B6F6D /* Localizable.strings */; };
+		28F7F7F1DF3730548A29F833 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE132EAA10D2A5D9E3C0414D /* Theme.swift */; };
+		2C8D6E64CA391F337E9CF6A4 /* Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762B680C94F6F194DBE151F3 /* Pin.swift */; };
+		343AFC7BDF2C2360F0A4048F /* NFCReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 467CBA00F85C11AA974B8459 /* NFCReader.swift */; };
+		354900C0800E38CCA7582A6C /* TapaReport.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2625B4D87635771ACEE44F39 /* TapaReport.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3665FE0D9651C257CE507C6B /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E0ECB35F03EFB7071606FA /* Engine.swift */; };
+		3708B2AF11A61BB5FBA816B7 /* TapaMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 410E3316CA2461A53EE60FF6 /* TapaMonitor.swift */; };
+		38AC50667A6EF44CF0B3CC63 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CA2522788F9D4EB85AE204 /* AppGroup.swift */; };
+		3A102CE05C49C16E454AA32C /* TapaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACC2DBB8ADE6FBF561B2AC2 /* TapaApp.swift */; };
+		3BF545EBCDA8258BAF1EFBC5 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CA2522788F9D4EB85AE204 /* AppGroup.swift */; };
+		3E6EBD33F25770D708B9BE31 /* TapaMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DF79F93B28F0BAFACA37EA18 /* TapaMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3F5D6028FD5086F7E1418121 /* Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762B680C94F6F194DBE151F3 /* Pin.swift */; };
+		4072BEA384AA8BD33D0AC267 /* TapaWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = E218CEE853D3527CF96E168C /* TapaWidgets.swift */; };
+		42DB966632B0A3923714B576 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE132EAA10D2A5D9E3C0414D /* Theme.swift */; };
+		4555857A253E18F7FD33286F /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E0ECB35F03EFB7071606FA /* Engine.swift */; };
+		4C204EC5CC102A0585D0C978 /* LockIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877E65C324807B20C0F077C2 /* LockIntent.swift */; };
+		522E5E8A9484D5A0EA67B624 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9AC04F68F82E8CE5D2D54 /* Components.swift */; };
+		551CECEEFE5B5E1F85E0C3B3 /* Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762B680C94F6F194DBE151F3 /* Pin.swift */; };
+		55331972BA0056E8654EEBF0 /* TapaShieldAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA41EA1BAD5142114A7E6D6 /* TapaShieldAction.swift */; };
+		565A21680E02E0A7398D758C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4AFA958AD5809D0766B6F6D /* Localizable.strings */; };
+		5967765C5BE3D1F307C114B1 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E0ECB35F03EFB7071606FA /* Engine.swift */; };
+		59CAABC57E56A556E900F836 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9AC04F68F82E8CE5D2D54 /* Components.swift */; };
+		5AFF66D111C83A201AFFD890 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9AC04F68F82E8CE5D2D54 /* Components.swift */; };
+		5D3A952CF1A9FF8BBB3164A7 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9AC04F68F82E8CE5D2D54 /* Components.swift */; };
+		5DC36DAC11615469A9DFA902 /* PinViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07BFF87767E4842002F55A56 /* PinViews.swift */; };
+		63A6C8258B52B7154E7225B7 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9AC04F68F82E8CE5D2D54 /* Components.swift */; };
+		64717F33C5E2D3162897E2DF /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A78F7ADE4EF92DE3759C82 /* Store.swift */; };
+		6AA6525DF77FE2A6DEDB3F80 /* TapaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DF0EF058828870D93D9CB4D3 /* TapaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		70624285F905B8B84E6C9406 /* FocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D905802F31466504486F4A51 /* FocusView.swift */; };
+		72B6BAC2182E5BBE573567C9 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4AFA958AD5809D0766B6F6D /* Localizable.strings */; };
+		78A0717964DE804CD8EE9742 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E0ECB35F03EFB7071606FA /* Engine.swift */; };
+		7955E6C01ED2DB440B0B9B60 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CA2522788F9D4EB85AE204 /* AppGroup.swift */; };
+		7B716380D5F5FE9AF1895E20 /* TapaShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0873F8BA83A2A7C0E61E99DB /* TapaShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		81E997C6643001A22E2679D7 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A92EC194530041BD8100F3 /* ReportContext.swift */; };
+		858AE9788BB5A7B508286478 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE132EAA10D2A5D9E3C0414D /* Theme.swift */; };
+		866CE82F40840298DE850044 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE132EAA10D2A5D9E3C0414D /* Theme.swift */; };
+		89D0FFC0B46A25D9E5B0E164 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CA2522788F9D4EB85AE204 /* AppGroup.swift */; };
+		97BFE76000DDCB096DD15838 /* TapaShieldConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F3DFA3582A6116F733F8E3 /* TapaShieldConfig.swift */; };
+		9A7D7EBEC47A2F0972AD1A3D /* Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762B680C94F6F194DBE151F3 /* Pin.swift */; };
+		9FC9364552D5DE606705CFB7 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A78F7ADE4EF92DE3759C82 /* Store.swift */; };
+		A127054B518B94ECE127CB8C /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E0ECB35F03EFB7071606FA /* Engine.swift */; };
+		A2B33694C6A087028F0F7FE1 /* Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762B680C94F6F194DBE151F3 /* Pin.swift */; };
+		A44149D0ACEFFF94E51D861A /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A78F7ADE4EF92DE3759C82 /* Store.swift */; };
+		A81C9E0C098AE045531EDA1F /* TapaShieldConfig.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3631610ACD1797E5C9166769 /* TapaShieldConfig.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B1D57CBF149BEF00BACAEEA1 /* DotMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F484D52EC30E324D8E01FE /* DotMatrix.swift */; };
+		B323A237D3026ECCAD7872F8 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4AFA958AD5809D0766B6F6D /* Localizable.strings */; };
+		BB3639ECC454BC1E90B5595A /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A9AC04F68F82E8CE5D2D54 /* Components.swift */; };
+		BDA06B6713682E45F366C79B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4AC7B696709D6E639E666442 /* Assets.xcassets */; };
+		BE625B1B57522D32E0C816B4 /* DotMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F484D52EC30E324D8E01FE /* DotMatrix.swift */; };
+		C6D09B7A0092A3198789B5F4 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A92EC194530041BD8100F3 /* ReportContext.swift */; };
+		CA8F9E069134769425638344 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE132EAA10D2A5D9E3C0414D /* Theme.swift */; };
+		CDDFE5739664CBB6D74FB502 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A92EC194530041BD8100F3 /* ReportContext.swift */; };
+		D164D576A6ECE65CFC5A9A93 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE132EAA10D2A5D9E3C0414D /* Theme.swift */; };
+		D5E8CE6BADE9A82D630782AD /* DotMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F484D52EC30E324D8E01FE /* DotMatrix.swift */; };
+		E0CB8F2EA6F3E811CB69565A /* DotMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F484D52EC30E324D8E01FE /* DotMatrix.swift */; };
+		E15836E1039006BEEE50B5C4 /* DotMatrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F484D52EC30E324D8E01FE /* DotMatrix.swift */; };
+		E286A48B3B1DF191D17388DE /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CA2522788F9D4EB85AE204 /* AppGroup.swift */; };
+		E37C7E1B62996A592003710C /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CA2522788F9D4EB85AE204 /* AppGroup.swift */; };
+		E7FCA2CB98CEF89C791AD380 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 092E39B6C0EAE7E226A09CC5 /* Assets.xcassets */; };
+		EF5D437A3F5A6A870E573BF1 /* ReportContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A92EC194530041BD8100F3 /* ReportContext.swift */; };
+		F19818FD2893C169D1A4B211 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29045F8E9E5962C98F54EE78 /* Model.swift */; };
+		FAB052B2F164DA3F2BBF09F4 /* Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762B680C94F6F194DBE151F3 /* Pin.swift */; };
+		FD8634793626DA7AA70E1581 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342BE17E7CC1284D08F0D07F /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B06C465EC7A757F99B8503E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 89B2BF9220BFFC0979D6B76E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5D9F0E6B8B383583B2314105;
+			remoteInfo = TapaShieldConfig;
+		};
+		D3DF4BEEDA1DC478A2CD712E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 89B2BF9220BFFC0979D6B76E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4656377D862BE0D087D9E688;
+			remoteInfo = TapaMonitor;
+		};
+		DCE35512BCF75DD281E4B5E4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 89B2BF9220BFFC0979D6B76E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5C71935408A4E4825F8BB9F7;
+			remoteInfo = TapaReport;
+		};
+		E3BCECAC49FE0956D864A6A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 89B2BF9220BFFC0979D6B76E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 422C17DD1DE0BBB1B0DCC92A;
+			remoteInfo = TapaShieldAction;
+		};
+		E6B7CD47B8A9B7E9D9D2A755 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 89B2BF9220BFFC0979D6B76E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC25D507BE27BDD3DA9D816D;
+			remoteInfo = TapaWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7F79404E55192F270F9A93B7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3E6EBD33F25770D708B9BE31 /* TapaMonitor.appex in Embed Foundation Extensions */,
+				A81C9E0C098AE045531EDA1F /* TapaShieldConfig.appex in Embed Foundation Extensions */,
+				7B716380D5F5FE9AF1895E20 /* TapaShieldAction.appex in Embed Foundation Extensions */,
+				354900C0800E38CCA7582A6C /* TapaReport.appex in Embed Foundation Extensions */,
+				6AA6525DF77FE2A6DEDB3F80 /* TapaWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		07A9AC04F68F82E8CE5D2D54 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		07BFF87767E4842002F55A56 /* PinViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinViews.swift; sourceTree = "<group>"; };
+		0873F8BA83A2A7C0E61E99DB /* TapaShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TapaShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		092E39B6C0EAE7E226A09CC5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		18F484D52EC30E324D8E01FE /* DotMatrix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DotMatrix.swift; sourceTree = "<group>"; };
+		2625B4D87635771ACEE44F39 /* TapaReport.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TapaReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		29045F8E9E5962C98F54EE78 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		30CA2522788F9D4EB85AE204 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		342BE17E7CC1284D08F0D07F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3631610ACD1797E5C9166769 /* TapaShieldConfig.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TapaShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		36A92EC194530041BD8100F3 /* ReportContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportContext.swift; sourceTree = "<group>"; };
+		410E3316CA2461A53EE60FF6 /* TapaMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapaMonitor.swift; sourceTree = "<group>"; };
+		467CBA00F85C11AA974B8459 /* NFCReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCReader.swift; sourceTree = "<group>"; };
+		48E9E886E506145FCDBE28B1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4AC7B696709D6E639E666442 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		63AAF16B2D0112045C597155 /* Tapa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tapa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		679708B0E8427C16DC5939B5 /* Tapa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tapa.entitlements; sourceTree = "<group>"; };
+		6D62372E8F92522D28539669 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		70F3DFA3582A6116F733F8E3 /* TapaShieldConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapaShieldConfig.swift; sourceTree = "<group>"; };
+		762B680C94F6F194DBE151F3 /* Pin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pin.swift; sourceTree = "<group>"; };
+		785A8C7C1015C99EF57892DB /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		78E0ECB35F03EFB7071606FA /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		7D81EAD05C80E0155AFD9CC2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7D901CA1EEAE753189E777E0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		877E65C324807B20C0F077C2 /* LockIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockIntent.swift; sourceTree = "<group>"; };
+		8ACC2DBB8ADE6FBF561B2AC2 /* TapaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapaApp.swift; sourceTree = "<group>"; };
+		97A78F7ADE4EF92DE3759C82 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		99F1EA447BC4CFE17002B81A /* TapaReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapaReport.swift; sourceTree = "<group>"; };
+		A36AF7F40CBF608D3E144D8A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AFC2E6B62AA70F2DEDA24D58 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CDE86FC505C1EE56FF673740 /* AppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsView.swift; sourceTree = "<group>"; };
+		D905802F31466504486F4A51 /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
+		DF0EF058828870D93D9CB4D3 /* TapaWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TapaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF79F93B28F0BAFACA37EA18 /* TapaMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TapaMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E218CEE853D3527CF96E168C /* TapaWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapaWidgets.swift; sourceTree = "<group>"; };
+		F56EBADCFC150F20DCDE9E87 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FE132EAA10D2A5D9E3C0414D /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		FEA41EA1BAD5142114A7E6D6 /* TapaShieldAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapaShieldAction.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		14B53F7B731BD1DE64D66CCD /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				7D81EAD05C80E0155AFD9CC2 /* Info.plist */,
+				E218CEE853D3527CF96E168C /* TapaWidgets.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		158BD67BD9B83D9E5404289D /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				F95AE1713EAFC577C33186BA /* Monitor */,
+				BABFD0EC257271667291C57F /* Report */,
+				C3C9A1E31B4F08B05DE236D0 /* ShieldAction */,
+				C67DAC6378D7B03839A58D88 /* ShieldConfig */,
+				14B53F7B731BD1DE64D66CCD /* Widgets */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		57F77744BC6103129E3DF3DB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CDE86FC505C1EE56FF673740 /* AppsView.swift */,
+				4AC7B696709D6E639E666442 /* Assets.xcassets */,
+				D905802F31466504486F4A51 /* FocusView.swift */,
+				48E9E886E506145FCDBE28B1 /* Info.plist */,
+				29045F8E9E5962C98F54EE78 /* Model.swift */,
+				467CBA00F85C11AA974B8459 /* NFCReader.swift */,
+				07BFF87767E4842002F55A56 /* PinViews.swift */,
+				342BE17E7CC1284D08F0D07F /* SettingsView.swift */,
+				679708B0E8427C16DC5939B5 /* Tapa.entitlements */,
+				8ACC2DBB8ADE6FBF561B2AC2 /* TapaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5FEA5972E0C049976BD118AE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				63AAF16B2D0112045C597155 /* Tapa.app */,
+				DF79F93B28F0BAFACA37EA18 /* TapaMonitor.appex */,
+				2625B4D87635771ACEE44F39 /* TapaReport.appex */,
+				0873F8BA83A2A7C0E61E99DB /* TapaShieldAction.appex */,
+				3631610ACD1797E5C9166769 /* TapaShieldConfig.appex */,
+				DF0EF058828870D93D9CB4D3 /* TapaWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BABFD0EC257271667291C57F /* Report */ = {
+			isa = PBXGroup;
+			children = (
+				AFC2E6B62AA70F2DEDA24D58 /* Info.plist */,
+				99F1EA447BC4CFE17002B81A /* TapaReport.swift */,
+			);
+			path = Report;
+			sourceTree = "<group>";
+		};
+		C3C9A1E31B4F08B05DE236D0 /* ShieldAction */ = {
+			isa = PBXGroup;
+			children = (
+				7D901CA1EEAE753189E777E0 /* Info.plist */,
+				FEA41EA1BAD5142114A7E6D6 /* TapaShieldAction.swift */,
+			);
+			path = ShieldAction;
+			sourceTree = "<group>";
+		};
+		C67DAC6378D7B03839A58D88 /* ShieldConfig */ = {
+			isa = PBXGroup;
+			children = (
+				092E39B6C0EAE7E226A09CC5 /* Assets.xcassets */,
+				6D62372E8F92522D28539669 /* Info.plist */,
+				70F3DFA3582A6116F733F8E3 /* TapaShieldConfig.swift */,
+			);
+			path = ShieldConfig;
+			sourceTree = "<group>";
+		};
+		CA727608A0D457FD18B36556 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D4AFA958AD5809D0766B6F6D /* Localizable.strings */,
+				30CA2522788F9D4EB85AE204 /* AppGroup.swift */,
+				07A9AC04F68F82E8CE5D2D54 /* Components.swift */,
+				18F484D52EC30E324D8E01FE /* DotMatrix.swift */,
+				78E0ECB35F03EFB7071606FA /* Engine.swift */,
+				762B680C94F6F194DBE151F3 /* Pin.swift */,
+				36A92EC194530041BD8100F3 /* ReportContext.swift */,
+				97A78F7ADE4EF92DE3759C82 /* Store.swift */,
+				FE132EAA10D2A5D9E3C0414D /* Theme.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DB43B4B824E2728692B44776 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				877E65C324807B20C0F077C2 /* LockIntent.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		F933FBADEC62591D0AE1D198 = {
+			isa = PBXGroup;
+			children = (
+				57F77744BC6103129E3DF3DB /* App */,
+				158BD67BD9B83D9E5404289D /* Extensions */,
+				DB43B4B824E2728692B44776 /* Intents */,
+				CA727608A0D457FD18B36556 /* Shared */,
+				5FEA5972E0C049976BD118AE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F95AE1713EAFC577C33186BA /* Monitor */ = {
+			isa = PBXGroup;
+			children = (
+				A36AF7F40CBF608D3E144D8A /* Info.plist */,
+				410E3316CA2461A53EE60FF6 /* TapaMonitor.swift */,
+			);
+			path = Monitor;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		422C17DD1DE0BBB1B0DCC92A /* TapaShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E6490C4F1A0798047DBE0566 /* Build configuration list for PBXNativeTarget "TapaShieldAction" */;
+			buildPhases = (
+				F38BB5307C0C612A07668DDF /* Sources */,
+				836414508C0E3D3AB633AA7E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapaShieldAction;
+			packageProductDependencies = (
+			);
+			productName = TapaShieldAction;
+			productReference = 0873F8BA83A2A7C0E61E99DB /* TapaShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		4656377D862BE0D087D9E688 /* TapaMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A047FA4306BC791E2583757E /* Build configuration list for PBXNativeTarget "TapaMonitor" */;
+			buildPhases = (
+				93139F430F4475B14D677873 /* Sources */,
+				E0B741B411B130B356DBCC87 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapaMonitor;
+			packageProductDependencies = (
+			);
+			productName = TapaMonitor;
+			productReference = DF79F93B28F0BAFACA37EA18 /* TapaMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5C71935408A4E4825F8BB9F7 /* TapaReport */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A8DD34B422FD4D6F606E8EF /* Build configuration list for PBXNativeTarget "TapaReport" */;
+			buildPhases = (
+				91DDB2269E25A38FA2415784 /* Sources */,
+				19961336E8C9DECB954D4C74 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapaReport;
+			packageProductDependencies = (
+			);
+			productName = TapaReport;
+			productReference = 2625B4D87635771ACEE44F39 /* TapaReport.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5D9F0E6B8B383583B2314105 /* TapaShieldConfig */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F836A9015FBDE57200747D1B /* Build configuration list for PBXNativeTarget "TapaShieldConfig" */;
+			buildPhases = (
+				C5BE66329A055B00D871F1F2 /* Sources */,
+				08BB6F12D690465C6F577F7A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapaShieldConfig;
+			packageProductDependencies = (
+			);
+			productName = TapaShieldConfig;
+			productReference = 3631610ACD1797E5C9166769 /* TapaShieldConfig.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		DC25D507BE27BDD3DA9D816D /* TapaWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E3D43FB4EF32AAEC1A8E5A1E /* Build configuration list for PBXNativeTarget "TapaWidgets" */;
+			buildPhases = (
+				33A35F61C87189449AAA7BB6 /* Sources */,
+				C90F9A10C79C2E84C8C0BD7B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapaWidgets;
+			packageProductDependencies = (
+			);
+			productName = TapaWidgets;
+			productReference = DF0EF058828870D93D9CB4D3 /* TapaWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F26A30436F679DB7E3DF5B61 /* Tapa */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8004605CF1346621427B11F2 /* Build configuration list for PBXNativeTarget "Tapa" */;
+			buildPhases = (
+				832396E2436F9CEE8F76CF5E /* Sources */,
+				12B66C6C4BF10EDFF1083CD7 /* Resources */,
+				7F79404E55192F270F9A93B7 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				286530A1BD7022979E1B4D0F /* PBXTargetDependency */,
+				AA6B6A34BB8396616F24BB3A /* PBXTargetDependency */,
+				0A8D5BBF022A75C360E4B935 /* PBXTargetDependency */,
+				E672A3344D74DF6F608D1313 /* PBXTargetDependency */,
+				D384840C8AB97E7D5F91A412 /* PBXTargetDependency */,
+			);
+			name = Tapa;
+			packageProductDependencies = (
+			);
+			productName = Tapa;
+			productReference = 63AAF16B2D0112045C597155 /* Tapa.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		89B2BF9220BFFC0979D6B76E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					422C17DD1DE0BBB1B0DCC92A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					4656377D862BE0D087D9E688 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					5C71935408A4E4825F8BB9F7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					5D9F0E6B8B383583B2314105 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					DC25D507BE27BDD3DA9D816D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F26A30436F679DB7E3DF5B61 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EE020CE938A9146572EC8B91 /* Build configuration list for PBXProject "Tapa" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				es,
+			);
+			mainGroup = F933FBADEC62591D0AE1D198;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5FEA5972E0C049976BD118AE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F26A30436F679DB7E3DF5B61 /* Tapa */,
+				4656377D862BE0D087D9E688 /* TapaMonitor */,
+				5D9F0E6B8B383583B2314105 /* TapaShieldConfig */,
+				422C17DD1DE0BBB1B0DCC92A /* TapaShieldAction */,
+				5C71935408A4E4825F8BB9F7 /* TapaReport */,
+				DC25D507BE27BDD3DA9D816D /* TapaWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		08BB6F12D690465C6F577F7A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7FCA2CB98CEF89C791AD380 /* Assets.xcassets in Resources */,
+				26126ED2ABDCB9FB9004EA8F /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12B66C6C4BF10EDFF1083CD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDA06B6713682E45F366C79B /* Assets.xcassets in Resources */,
+				0F90F91373FC00145090BEBA /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19961336E8C9DECB954D4C74 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CC31E25AE325AEC6916398C /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		836414508C0E3D3AB633AA7E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72B6BAC2182E5BBE573567C9 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C90F9A10C79C2E84C8C0BD7B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				565A21680E02E0A7398D758C /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0B741B411B130B356DBCC87 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B323A237D3026ECCAD7872F8 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		33A35F61C87189449AAA7BB6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E286A48B3B1DF191D17388DE /* AppGroup.swift in Sources */,
+				5D3A952CF1A9FF8BBB3164A7 /* Components.swift in Sources */,
+				BE625B1B57522D32E0C816B4 /* DotMatrix.swift in Sources */,
+				01D4CF581451C503B2A36FE7 /* Engine.swift in Sources */,
+				0C922767B0C51B6AD599785D /* LockIntent.swift in Sources */,
+				FAB052B2F164DA3F2BBF09F4 /* Pin.swift in Sources */,
+				81E997C6643001A22E2679D7 /* ReportContext.swift in Sources */,
+				9FC9364552D5DE606705CFB7 /* Store.swift in Sources */,
+				4072BEA384AA8BD33D0AC267 /* TapaWidgets.swift in Sources */,
+				858AE9788BB5A7B508286478 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		832396E2436F9CEE8F76CF5E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89D0FFC0B46A25D9E5B0E164 /* AppGroup.swift in Sources */,
+				142A7C93E409AD5C1C243BA5 /* AppsView.swift in Sources */,
+				63A6C8258B52B7154E7225B7 /* Components.swift in Sources */,
+				E0CB8F2EA6F3E811CB69565A /* DotMatrix.swift in Sources */,
+				78A0717964DE804CD8EE9742 /* Engine.swift in Sources */,
+				70624285F905B8B84E6C9406 /* FocusView.swift in Sources */,
+				4C204EC5CC102A0585D0C978 /* LockIntent.swift in Sources */,
+				F19818FD2893C169D1A4B211 /* Model.swift in Sources */,
+				343AFC7BDF2C2360F0A4048F /* NFCReader.swift in Sources */,
+				9A7D7EBEC47A2F0972AD1A3D /* Pin.swift in Sources */,
+				5DC36DAC11615469A9DFA902 /* PinViews.swift in Sources */,
+				CDDFE5739664CBB6D74FB502 /* ReportContext.swift in Sources */,
+				FD8634793626DA7AA70E1581 /* SettingsView.swift in Sources */,
+				1BB07A9BF966030A0678E362 /* Store.swift in Sources */,
+				3A102CE05C49C16E454AA32C /* TapaApp.swift in Sources */,
+				D164D576A6ECE65CFC5A9A93 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91DDB2269E25A38FA2415784 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E37C7E1B62996A592003710C /* AppGroup.swift in Sources */,
+				BB3639ECC454BC1E90B5595A /* Components.swift in Sources */,
+				E15836E1039006BEEE50B5C4 /* DotMatrix.swift in Sources */,
+				5967765C5BE3D1F307C114B1 /* Engine.swift in Sources */,
+				2C8D6E64CA391F337E9CF6A4 /* Pin.swift in Sources */,
+				C6D09B7A0092A3198789B5F4 /* ReportContext.swift in Sources */,
+				073B84318F1E9D8EE1C23FE6 /* Store.swift in Sources */,
+				206D3FE4CA6F648A1EBB0E40 /* TapaReport.swift in Sources */,
+				28F7F7F1DF3730548A29F833 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93139F430F4475B14D677873 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7955E6C01ED2DB440B0B9B60 /* AppGroup.swift in Sources */,
+				59CAABC57E56A556E900F836 /* Components.swift in Sources */,
+				22C24F7E7093BA8B6868D8ED /* DotMatrix.swift in Sources */,
+				A127054B518B94ECE127CB8C /* Engine.swift in Sources */,
+				A2B33694C6A087028F0F7FE1 /* Pin.swift in Sources */,
+				EF5D437A3F5A6A870E573BF1 /* ReportContext.swift in Sources */,
+				A44149D0ACEFFF94E51D861A /* Store.swift in Sources */,
+				3708B2AF11A61BB5FBA816B7 /* TapaMonitor.swift in Sources */,
+				42DB966632B0A3923714B576 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5BE66329A055B00D871F1F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38AC50667A6EF44CF0B3CC63 /* AppGroup.swift in Sources */,
+				522E5E8A9484D5A0EA67B624 /* Components.swift in Sources */,
+				D5E8CE6BADE9A82D630782AD /* DotMatrix.swift in Sources */,
+				3665FE0D9651C257CE507C6B /* Engine.swift in Sources */,
+				551CECEEFE5B5E1F85E0C3B3 /* Pin.swift in Sources */,
+				08D4EDAEDEC832EDF9371751 /* ReportContext.swift in Sources */,
+				64717F33C5E2D3162897E2DF /* Store.swift in Sources */,
+				97BFE76000DDCB096DD15838 /* TapaShieldConfig.swift in Sources */,
+				866CE82F40840298DE850044 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F38BB5307C0C612A07668DDF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BF545EBCDA8258BAF1EFBC5 /* AppGroup.swift in Sources */,
+				5AFF66D111C83A201AFFD890 /* Components.swift in Sources */,
+				B1D57CBF149BEF00BACAEEA1 /* DotMatrix.swift in Sources */,
+				4555857A253E18F7FD33286F /* Engine.swift in Sources */,
+				3F5D6028FD5086F7E1418121 /* Pin.swift in Sources */,
+				0404E5EF5828200DA1F65FF7 /* ReportContext.swift in Sources */,
+				02631112F5231C7FADD23FC7 /* Store.swift in Sources */,
+				55331972BA0056E8654EEBF0 /* TapaShieldAction.swift in Sources */,
+				CA8F9E069134769425638344 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0A8D5BBF022A75C360E4B935 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 422C17DD1DE0BBB1B0DCC92A /* TapaShieldAction */;
+			targetProxy = E3BCECAC49FE0956D864A6A2 /* PBXContainerItemProxy */;
+		};
+		286530A1BD7022979E1B4D0F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4656377D862BE0D087D9E688 /* TapaMonitor */;
+			targetProxy = D3DF4BEEDA1DC478A2CD712E /* PBXContainerItemProxy */;
+		};
+		AA6B6A34BB8396616F24BB3A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5D9F0E6B8B383583B2314105 /* TapaShieldConfig */;
+			targetProxy = B06C465EC7A757F99B8503E6 /* PBXContainerItemProxy */;
+		};
+		D384840C8AB97E7D5F91A412 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DC25D507BE27BDD3DA9D816D /* TapaWidgets */;
+			targetProxy = E6B7CD47B8A9B7E9D9D2A755 /* PBXContainerItemProxy */;
+		};
+		E672A3344D74DF6F608D1313 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5C71935408A4E4825F8BB9F7 /* TapaReport */;
+			targetProxy = DCE35512BCF75DD281E4B5E4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		D4AFA958AD5809D0766B6F6D /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F56EBADCFC150F20DCDE9E87 /* en */,
+				785A8C7C1015C99EF57892DB /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		01ACB6888C317A396220EA73 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaShieldAction.entitlements;
+				INFOPLIST_FILE = Extensions/ShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).shieldaction";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		096631095C3506E8AC66D9A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaWidgets.entitlements;
+				INFOPLIST_FILE = Extensions/Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).widgets";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3196711251A913034250DE0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaReport.entitlements;
+				INFOPLIST_FILE = Extensions/Report/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).report";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4732432269011BF38A04402F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP = group.io.github.andreavazquez.tapa;
+				BASE_BUNDLE_ID = io.github.andreavazquez.tapa;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		58FE38097148A39DF2340A36 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaShieldConfig.entitlements;
+				INFOPLIST_FILE = Extensions/ShieldConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).shieldconfig";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5E6829EF7541694F91195A49 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaShieldConfig.entitlements;
+				INFOPLIST_FILE = Extensions/ShieldConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).shieldconfig";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		698624257705A9AA2582D350 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/Tapa.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6F3596A6B25782BE0155C101 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP = group.io.github.andreavazquez.tapa;
+				BASE_BUNDLE_ID = io.github.andreavazquez.tapa;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 10;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		71C202E1140A38BFB45EA9F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaMonitor.entitlements;
+				INFOPLIST_FILE = Extensions/Monitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).monitor";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BDB19A219FEA4DA313C32240 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/Tapa.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CEF4E051703A254C502F26AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaMonitor.entitlements;
+				INFOPLIST_FILE = Extensions/Monitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).monitor";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E7C07DF53CCCFB447E2BBEA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaReport.entitlements;
+				INFOPLIST_FILE = Extensions/Report/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).report";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EF5EA9B29EE592E6E1216666 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaWidgets.entitlements;
+				INFOPLIST_FILE = Extensions/Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).widgets";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EFAD3E22BE031C8C0721BC90 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/TapaShieldAction.entitlements;
+				INFOPLIST_FILE = Extensions/ShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BASE_BUNDLE_ID).shieldaction";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A8DD34B422FD4D6F606E8EF /* Build configuration list for PBXNativeTarget "TapaReport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7C07DF53CCCFB447E2BBEA1 /* Debug */,
+				3196711251A913034250DE0C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8004605CF1346621427B11F2 /* Build configuration list for PBXNativeTarget "Tapa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				698624257705A9AA2582D350 /* Debug */,
+				BDB19A219FEA4DA313C32240 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A047FA4306BC791E2583757E /* Build configuration list for PBXNativeTarget "TapaMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71C202E1140A38BFB45EA9F1 /* Debug */,
+				CEF4E051703A254C502F26AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E3D43FB4EF32AAEC1A8E5A1E /* Build configuration list for PBXNativeTarget "TapaWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EF5EA9B29EE592E6E1216666 /* Debug */,
+				096631095C3506E8AC66D9A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6490C4F1A0798047DBE0566 /* Build configuration list for PBXNativeTarget "TapaShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFAD3E22BE031C8C0721BC90 /* Debug */,
+				01ACB6888C317A396220EA73 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE020CE938A9146572EC8B91 /* Build configuration list for PBXProject "Tapa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4732432269011BF38A04402F /* Debug */,
+				6F3596A6B25782BE0155C101 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F836A9015FBDE57200747D1B /* Build configuration list for PBXNativeTarget "TapaShieldConfig" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58FE38097148A39DF2340A36 /* Debug */,
+				5E6829EF7541694F91195A49 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 89B2BF9220BFFC0979D6B76E /* Project object */;
+}

@@ -1,0 +1,37 @@
+# Secretos de firma: NUNCA al repositorio
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Android / Gradle
+local.properties
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.idea/
+*.iml
+*.apk
+*.aab
+release/
+
+# iOS / Xcode
+ios/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+ios/Tapa.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Varios
+.DS_Store
+__pycache__/
+*.pyc
+stl/antiguos/
+
+# Material de publicación: sólo en local
+docs/PUBLICAR.md
+docs/store/
+fastlane/

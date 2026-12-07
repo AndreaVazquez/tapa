@@ -1,0 +1,4 @@
+/* English: only texts referenced by key. The rest use the English text as key. */
+
+"PARENTAL_TIPS_IOS" = "1. Set a PIN that only you know.\n2. Keep the key yourself: it unlocks everything, just like the PIN.\n3. Authorise Tapa with your Apple Account through Family Sharing. Then the child can’t delete Tapa or remove its Screen Time permission.\n4. Turn on “Prevent deleting apps” and strict mode, and choose apps and schedules (a night schedule, for example).\n5. Also set a Screen Time passcode in the iPhone’s Settings, so it can’t be changed from there.\n\nCheck the log now and then: you’ll see if someone tried a wrong PIN.";
+"GRAYSCALE_IOS" = "Without colour, your phone is less addictive. In several studies people used their phone 20 to 40 minutes less a day.\n\nSettings → Accessibility → Display & Text Size → Colour Filters → Greyscale.\n\nTip: add it to the Accessibility Shortcut (triple-click the side button) to switch it on and off instantly.";

@@ -1,0 +1,169 @@
+# Proyecto de Xcode para Tapa (iOS). Se genera con:  brew install xcodegen && xcodegen
+# Para firmar: pon tu Team ID en DEVELOPMENT_TEAM y, si no eres andreavazquez, cambia BASE_BUNDLE_ID y APP_GROUP.
+name: Tapa
+options:
+  bundleIdPrefix: io.github.andreavazquez
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    BASE_BUNDLE_ID: io.github.andreavazquez.tapa
+    APP_GROUP: group.io.github.andreavazquez.tapa
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "10"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+    SWIFT_EMIT_LOC_STRINGS: NO
+
+# Lo que comparten todos los objetivos
+targetTemplates:
+  TapaExtension:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Extensions/${target_name}.entitlements
+    entitlements:
+      path: Extensions/${target_name}.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [$(APP_GROUP)]
+
+targets:
+  Tapa:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - Intents
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Tapa
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, es]
+        TapaAppGroup: $(APP_GROUP)
+        NFCReaderUsageDescription: Tapa reads your NFC key to unlock your apps.
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+    entitlements:
+      path: App/Tapa.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [$(APP_GROUP)]
+        com.apple.developer.nfc.readersession.formats: [TAG]
+    dependencies:
+      - target: TapaMonitor
+      - target: TapaShieldConfig
+      - target: TapaShieldAction
+      - target: TapaReport
+      - target: TapaWidgets
+
+  TapaMonitor:
+    templates: [TapaExtension]
+    sources: [Extensions/Monitor, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).monitor
+    info:
+      path: Extensions/Monitor/Info.plist
+      properties:
+        CFBundleDisplayName: Tapa Monitor
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        TapaAppGroup: $(APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).TapaMonitor
+
+  TapaShieldConfig:
+    templates: [TapaExtension]
+    sources: [Extensions/ShieldConfig, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).shieldconfig
+    info:
+      path: Extensions/ShieldConfig/Info.plist
+      properties:
+        CFBundleDisplayName: Tapa Shield
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        TapaAppGroup: $(APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).TapaShieldConfig
+
+  TapaShieldAction:
+    templates: [TapaExtension]
+    sources: [Extensions/ShieldAction, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).shieldaction
+    info:
+      path: Extensions/ShieldAction/Info.plist
+      properties:
+        CFBundleDisplayName: Tapa Shield Action
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        TapaAppGroup: $(APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).TapaShieldAction
+
+  TapaReport:
+    templates: [TapaExtension]
+    sources: [Extensions/Report, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).report
+    info:
+      path: Extensions/Report/Info.plist
+      properties:
+        CFBundleDisplayName: Tapa Report
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        TapaAppGroup: $(APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivityui.report-extension
+
+  TapaWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Extensions/Widgets, Shared, Intents]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASE_BUNDLE_ID).widgets
+        CODE_SIGN_ENTITLEMENTS: Extensions/TapaWidgets.entitlements
+    entitlements:
+      path: Extensions/TapaWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP)]
+    info:
+      path: Extensions/Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Tapa
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        TapaAppGroup: $(APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

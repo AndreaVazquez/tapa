@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg">
+
+    <ImageView
+        android:id="@+id/img"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY" />
+
+    <!-- Zonas táctiles: mismas proporciones que el dibujo (40 % estado, 3 × 20 % botones) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/zone0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" />
+        <FrameLayout android:id="@+id/zone1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" />
+        <FrameLayout android:id="@+id/zone2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" />
+        <FrameLayout android:id="@+id/zone3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" />
+    </LinearLayout>
+</FrameLayout>

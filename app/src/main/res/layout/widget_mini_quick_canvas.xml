@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg">
+
+    <ImageView
+        android:id="@+id/img"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY" />
+
+    <!-- Zonas táctiles: 60 % estado, 40 % botón de la llave (como en el dibujo) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/zone0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="6" />
+        <FrameLayout android:id="@+id/zone3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" />
+    </LinearLayout>
+</FrameLayout>

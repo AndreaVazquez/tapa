@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default). Spanish lives in values-es/strings.xml. Translations welcome: copy this file to values-xx/. -->
+<resources>
+    <string name="app_name">Tapa</string>
+    <string name="service_description">Tapa only looks at which app is in the foreground so it can cover the ones you’ve blocked. It doesn’t read the screen content or send anything anywhere.</string>
+    <string name="repo_url" translatable="false">https://github.com/andreavazquez/tapa</string>
+
+    <!-- Tabs and common -->
+    <string name="tab_focus">Focus</string>
+    <string name="tab_usage">Usage</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_settings">Settings</string>
+    <string name="next">Next</string>
+    <string name="later">I’ll do it later</string>
+    <string name="done">Done</string>
+    <string name="turn_on">Turn on</string>
+    <string name="active">Active</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="choose">Choose</string>
+    <string name="other">Other</string>
+    <string name="ok_got_it">Got it</string>
+    <string name="not_now">Not now</string>
+    <string name="open_settings">Open settings</string>
+    <string name="open_accessibility">Open accessibility</string>
+    <string name="open_nfc_settings">Open NFC settings</string>
+    <string name="grant_access">Grant access</string>
+    <string name="switch_on">Switch on</string>
+    <string name="pair">Pair</string>
+    <string name="better_not">Better not</string>
+    <string name="search">Search</string>
+    <string name="loading_apps">Loading apps…</string>
+    <string name="today">Today</string>
+    <string name="see_usage">See usage</string>
+    <string name="today_x">Today %s</string>
+    <string name="today_x_suffix">"  ·  today %s"</string>
+    <string name="per_day">%s a day</string>
+    <string name="how_long">How long?</string>
+
+    <!-- Toasts -->
+    <string name="toast_locked_for">Locked for %s</string>
+    <string name="toast_locked_until_key">Locked until you tap your key</string>
+    <string name="toast_wrong_key">That’s not your key</string>
+    <string name="toast_unlocked">Unlocked</string>
+    <string name="toast_15_more">15 more minutes</string>
+    <string name="toast_cant_change_key">You can’t change your key while locked</string>
+    <string name="toast_key_paired">Key paired</string>
+    <string name="toast_tap_key_back">Hold your key to the back of your phone</string>
+    <string name="toast_unlock_first_key">Unlock with your key first</string>
+    <string name="toast_unlock_first">Unlock first</string>
+    <string name="toast_add_widget_manually">Long-press your home screen → Widgets → Tapa</string>
+    <string name="toast_pick_apps_first">First choose which apps to block</string>
+    <string name="toast_min_5">Choose at least 5 minutes</string>
+    <string name="toast_schedule_added">Schedule added</string>
+    <string name="toast_cant_change_schedule">You can’t change schedules while locked</string>
+    <string name="toast_sched_invalid">Pick at least one day and two different times</string>
+    <string name="toast_only_tighten">Locked: you can only add restrictions</string>
+
+    <!-- Focus -->
+    <string name="duration">Duration</string>
+    <string name="mode_key">Key</string>
+    <string name="mode_hint_key">Only unlocks when you tap your key.</string>
+    <string name="mode_hint_timer">Unlocks by itself in %s, or earlier with your key.</string>
+    <string name="lock">Lock</string>
+    <string name="lock_for">Lock for %s</string>
+    <string name="emergency">Emergency</string>
+    <string name="cancel_countdown">Cancel · %s</string>
+    <string name="cta_tap_key">Tap your key to unlock</string>
+    <string name="cta_locked">Locked</string>
+    <string name="ring_left">left</string>
+    <string name="ring_schedule">schedule</string>
+    <string name="ring_focus">in focus</string>
+    <string name="ring_free">Free</string>
+    <plurals name="apps_in_list">
+        <item quantity="one">%d app on the list</item>
+        <item quantity="other">%d apps on the list</item>
+    </plurals>
+    <string name="stat_screen">on screen</string>
+    <string name="stat_avoided">avoided</string>
+    <string name="stat_focus">in focus</string>
+    <string name="stat_unlocks">unlocks</string>
+    <string name="stat_stopped">stopped</string>
+    <string name="greet_night">Good night</string>
+    <string name="greet_morning">Good morning</string>
+    <string name="greet_afternoon">Good afternoon</string>
+    <string name="greet_evening">Good evening</string>
+    <string name="schedules">Schedules</string>
+    <string name="sched_empty">Lock only at certain times, without having to remember.</string>
+    <string name="sched_night">Night 23–07</string>
+    <string name="sched_work">Work 9–14</string>
+    <string name="sched_active_now">"  ·  active now"</string>
+    <string name="sched_new">New schedule</string>
+    <string name="sched_edit">Edit schedule</string>
+    <string name="sched_from">From</string>
+    <string name="sched_to">To</string>
+    <string name="sched_days">Days</string>
+    <string name="sched_delete">Delete schedule</string>
+    <string name="days_all">Every day</string>
+    <string name="days_weekdays">Monday to Friday</string>
+    <string name="days_weekend">Weekend</string>
+    <string-array name="day_letters">
+        <item>M</item><item>T</item><item>W</item><item>T</item><item>F</item><item>S</item><item>S</item>
+    </string-array>
+    <string name="alert_service_t">Turn on the Tapa service</string>
+    <string name="alert_service_s">Without it, Tapa can’t cover any app</string>
+    <string name="alert_key_t">Pair your key</string>
+    <string name="alert_key_s">So you can unlock</string>
+    <string name="alert_nfc_t">Switch on NFC</string>
+    <string name="alert_nfc_s">Otherwise your phone can’t read the key</string>
+    <string name="pair_title">Hold your key close</string>
+    <string name="pair_title_new">Hold your new key close</string>
+    <string name="pair_hint">Hold it to the back of your phone, near the camera. Only that key will be able to unlock.</string>
+    <string name="no_key_yet_link">Don’t have one yet? See which tag to buy</string>
+    <string name="a11y_title">Before you turn it on</string>
+    <string name="a11y_disclosure">Tapa uses Android’s Accessibility API (AccessibilityService) to find out which app you open, so it can cover the ones you’ve blocked, paused or limited.\n\nIt only reads the name of the app in the foreground. It doesn’t read what’s on the screen, what you type or any personal data, and nothing ever leaves your phone.\n\nWithout this permission Tapa can’t block anything.</string>
+    <string name="a11y_steps">In Accessibility, go to Installed apps → Tapa → turn it on.\n\nSeeing “Restricted setting”? Go to Settings → Apps → Tapa → ⋮ → Allow restricted settings, and try again.</string>
+    <string name="a11y_accept">I agree, open settings</string>
+    <string name="grayscale">Grayscale screen</string>
+    <string name="grayscale_sub">Cuts 20–40 min of phone a day</string>
+    <string name="grayscale_body">Without colour, your phone is less addictive. In several studies people used their phone 20 to 40 minutes less a day.\n\nSettings → Accessibility → Colour and motion / Colour correction → Grayscale.\n\nTip: assign it to the accessibility shortcut to toggle it with a gesture.</string>
+    <string name="why_it_works">Why it works</string>
+    <string name="sci_pause_t">Pause before opening</string>
+    <string name="sci_pause_s" formatted="false">A short pause with the option not to open cut app openings by 57% after 6 weeks (Grüning et al., PNAS 2023). Turn it on in Apps.</string>
+    <string name="sci_friction_t">Physical friction</string>
+    <string name="sci_friction_s">Having to go and get your key breaks the automatic habit of opening the app.</string>
+    <string name="sci_gray_s">20–40 min less phone a day in several studies.</string>
+    <string name="sci_sleep_t">No phone in bed</string>
+    <string name="sci_sleep_s">Putting it away 30 min before bed improved sleep and mood (PLOS One 2020). Use a night schedule.</string>
+    <string name="sci_measure_t">Measuring yourself</string>
+    <string name="sci_measure_s">Seeing your numbers every day helps you notice the habit.</string>
+    <string name="emergency_title">Do you really need it?</string>
+    <string name="emergency_body">Your phone will unlock in 10 minutes. The wait is there to let the urge pass; you can cancel it whenever you want.</string>
+    <string name="emergency_start">Start countdown</string>
+
+    <!-- Settings -->
+    <string name="sec_key">Key</string>
+    <string name="your_key">Your key</string>
+    <string name="which_tag">Which NFC tag to buy</string>
+    <string name="which_tag_sub">Stickers, keyrings or a 3D-printed Tapa</string>
+    <string name="strict_mode">Strict mode</string>
+    <string name="strict_mode_sub">While locked: no Settings and no uninstalling</string>
+    <string name="sec_permissions">Permissions</string>
+    <string name="perm_service">Tapa service</string>
+    <string name="perm_service_sub">Needed to cover apps</string>
+    <string name="perm_usage">Usage access</string>
+    <string name="perm_usage_sub">For daily limits and stats</string>
+    <string name="perm_nfc_sub">To read your key</string>
+    <string name="sec_widgets">Widgets</string>
+    <string name="widget_style">Widget style</string>
+    <string name="widget_style_sub">Theme and dot shape</string>
+    <string name="widget_style_help">Applies to every widget. To give one widget its own style, long-press it → Reconfigure.</string>
+    <string name="widget_style_one">Widget style</string>
+    <string name="widget_style_one_sub">Only for this widget. The rest keep the general style.</string>
+    <string name="widget_style_general">General style (%s)</string>
+    <string name="dot_shape">Dot shape</string>
+    <string name="shape_dots">Dots</string>
+    <string name="shape_pixels">Pixels</string>
+    <string name="mini_suffix">" · 2×1"</string>
+    <string name="sec_more">More</string>
+    <string name="show_welcome">Show the welcome again</string>
+    <string name="source_code">Source code</string>
+    <string name="source_code_sub">Tapa %s · free and open source (GPL-3.0)</string>
+    <string name="theme_graphite">Graphite</string>
+    <string name="theme_dynamic">Wallpaper</string>
+    <string name="theme_paper">Paper</string>
+    <string name="theme_phosphor">Phosphor</string>
+    <string name="theme_amber">Amber</string>
+    <string name="theme_ice">Ice</string>
+    <string name="theme_sakura">Sakura</string>
+    <string name="theme_glass">Glass</string>
+
+    <!-- Usage -->
+    <string name="usage_title">Your usage</string>
+    <string name="usage_sub">What gets measured gets changed</string>
+    <string name="usage_need_t">See where your time goes</string>
+    <string name="usage_need_s">Tapa needs “Usage access”. Everything stays on your phone.</string>
+    <string name="usage_today_screen">Screen time today</string>
+    <string name="usage_vs_yesterday">"  vs yesterday (%s)"</string>
+    <string name="usage_last7">Last 7 days</string>
+    <string name="usage_avg_day">Average %s a day</string>
+    <string name="usage_top_today">Most used today</string>
+    <string name="usage_no_data">No data for today yet.</string>
+    <string name="usage_tap_app">Tap an app to give it a limit or a pause.</string>
+
+    <!-- Apps -->
+    <string name="apps_sub">Tap an app to give it rules</string>
+    <string name="apps_all">All</string>
+    <string name="apps_with_rules">With rules</string>
+    <string name="apps_with_rules_n">With rules · %d</string>
+    <string name="rule_lock">Lock</string>
+    <string name="rule_pause">Pause</string>
+    <string name="rule_limit">%s/day</string>
+    <string name="no_rules">No rules</string>
+    <string name="no_use_today">Not used today</string>
+    <string name="opt_lock_t">Lock with your key</string>
+    <string name="opt_lock_s">Covered while you’re in focus</string>
+    <string name="opt_pause_t">Breathing pause</string>
+    <string name="opt_pause_s" formatted="false">6 seconds before opening it. Cuts openings by up to 57%.</string>
+    <string name="daily_limit">Daily limit</string>
+    <string name="daily_limit_sub">When you reach it, the app closes. Only your key gives you 15 more minutes.</string>
+    <string name="no_limit">No limit</string>
+    <string name="limit_over">You’ve already passed today’s limit: it will close next time you open it.</string>
+    <string name="limit_progress">Today you’ve used %1$s of %2$s. %3$s left.</string>
+    <string name="limit_for">Limit for %s</string>
+    <string name="warn_usage">To count each app’s time, Tapa needs “Usage access”.</string>
+    <string name="warn_service">The Tapa service is off: no rules will be applied.</string>
+
+    <!-- Block screen -->
+    <string name="block_locked_title">%s is locked</string>
+    <string name="block_locked_foot">Hold your key to the back of your phone to unlock</string>
+    <string name="block_go_home">Back to home</string>
+    <string name="block_limit_title">Today’s limit reached</string>
+    <string name="block_limit_sub">You’ve had your %1$s of %2$s. More tomorrow.</string>
+    <string name="block_limit_foot">Do you really need it? Your key gives you 15 more minutes</string>
+    <string name="block_breathe">Breathe</string>
+    <string name="block_about_to_open">You’re about to open %s</string>
+    <string name="block_still_want">Still want to go in?</string>
+    <plurals name="block_avoided_today">
+        <item quantity="one">You’ve avoided %d opening today</item>
+        <item quantity="other">You’ve avoided %d openings today</item>
+    </plurals>
+    <string name="block_open_for">Open %s for 10 min</string>
+    <string name="block_time_left">%s left</string>
+    <string name="block_schedule_until">Schedule until %s</string>
+    <string name="block_until_key">Until you tap your key</string>
+    <string name="block_emergency_in">Emergency in %s</string>
+    <plurals name="block_attempts_today">
+        <item quantity="one">%d attempt today</item>
+        <item quantity="other">%d attempts today</item>
+    </plurals>
+    <string name="breathe_in">Breathe in</string>
+    <string name="breathe_out">Breathe out</string>
+
+    <!-- Welcome -->
+    <string name="ob_welcome_title">Hi, this is Tapa</string>
+    <string name="ob_welcome_sub">It locks the apps that hook you. To open them again you’ll have to get up and fetch your key.</string>
+    <string name="ob_feat_lock_t">Locked with a key</string>
+    <string name="ob_feat_lock_s">Only comes off when you hold your key to the back of the phone.</string>
+    <string name="ob_feat_pause_t">A pause to breathe</string>
+    <string name="ob_feat_pause_s">6 seconds before opening an app. Enough to think twice.</string>
+    <string name="ob_feat_limit_t">Daily limits</string>
+    <string name="ob_feat_limit_s">When you reach the time you chose, the app closes until tomorrow.</string>
+    <string name="ob_start">Get started</string>
+    <string name="ob_perms_title">Two permissions</string>
+    <string name="ob_perms_sub">Everything stays on your phone. Tapa doesn’t read your screen or send anything anywhere.</string>
+    <string name="ob_perm_service_sub">Required · To know which app you open and cover it</string>
+    <string name="ob_perm_usage_sub">Recommended · For daily limits and stats</string>
+    <string name="ob_perms_help">In Accessibility, go to Installed apps → Tapa → turn it on.\n\nSeeing “Restricted setting”? Go to Settings → Apps → Tapa → ⋮ → Allow restricted settings, and try again.</string>
+    <string name="ob_have_key">I have one</string>
+    <string name="ob_no_key_yet">I don’t have a key yet</string>
+    <string name="ob_paired_title">Key paired</string>
+    <string name="ob_paired_sub">Only this key can unlock your phone. Hold another one now to replace it.</string>
+    <string name="ob_nfc_title">Switch on NFC</string>
+    <string name="ob_nfc_sub">Tapa reads your key over NFC, like a contactless card.</string>
+    <string name="ob_apps_title">Which apps hook you?</string>
+    <string name="ob_apps_sub">They get locked when you press Lock. You can change them any time.</string>
+    <string name="ob_skip">Skip for now</string>
+    <plurals name="ob_block_n_apps">
+        <item quantity="one">Lock %d app</item>
+        <item quantity="other">Lock %d apps</item>
+    </plurals>
+    <string name="ob_done_title">All set</string>
+    <string name="ob_done_sub">Here’s how it works:</string>
+    <string name="ob_done_lock_t">Lock</string>
+    <string name="ob_done_lock_s">Choose how long and press Lock. Or tap your key with Tapa open.</string>
+    <string name="ob_done_unlock_t">Unlock</string>
+    <string name="ob_done_unlock_s">Hold your key to the back of your phone.</string>
+    <string name="ob_done_tune_t">Fine-tune</string>
+    <string name="ob_done_tune_s">In Apps you can give each one a pause or a daily limit.</string>
+    <string name="ob_go">Go to Tapa</string>
+
+    <!-- Key guide -->
+    <string name="guide_title">Your key</string>
+    <string name="guide_sub">Any NFC tag works as a key. You don’t need to write anything to it: Tapa only reads its serial number.</string>
+    <string name="guide_sticker_t">NFC stickers (NTAG213 or NTAG215)</string>
+    <string name="guide_sticker_s">The cheapest option: a few cents each in packs of 10 or 20. Search for “NTAG215 NFC stickers 25 mm”. They work on every phone, iPhone included.</string>
+    <string name="guide_fob_t">NFC keyring or card</string>
+    <string name="guide_fob_s">The same chip in another shape. Check that it says NTAG or NFC 13.56 MHz.</string>
+    <string name="guide_print_t">Print a Tapa</string>
+    <string name="guide_print_s">A 3D model with a slot for a 25 mm sticker. Free on GitHub.</string>
+    <string name="guide_print_btn">See the 3D models</string>
+    <string name="guide_no_t">These won’t work</string>
+    <string name="guide_no_s">Bank cards and phones (they change their number on every read) and 125 kHz RFID fobs (old garage or gym keys). Got a transit or hotel card? Try it: many of them work.</string>
+    <string name="guide_where_t">Where to keep it</string>
+    <string name="guide_where_s">Far from where you use your phone: another room, by the front door, in a drawer. What works is having to get up.</string>
+
+    <!-- Widgets: names and descriptions in the widget picker -->
+    <string name="w_status">Status</string>
+    <string name="w_status_desc">Free or in focus, with the time left</string>
+    <string name="w_quick">Quick lock</string>
+    <string name="w_quick_desc">30 min, 1 h or until your key, without opening the app</string>
+    <string name="w_free">Screen-free</string>
+    <string name="w_free_desc">How long you’ve been off your phone today</string>
+    <string name="w_week">Week</string>
+    <string name="w_week_desc">Screen time for the last 7 days vs your average</string>
+    <string name="w_hours">By hour</string>
+    <string name="w_hours_desc">When you use your phone today and how often you unlock it</string>
+    <string name="w_limits">Limits</string>
+    <string name="w_limits_desc">How much you’ve used of each app with a limit</string>
+    <string name="w_focus">Focus</string>
+    <string name="w_focus_desc">Focus time, avoided openings and your week</string>
+    <string name="w_today_square">Screen today</string>
+    <string name="w_today_square_desc">Today’s screen time vs your average, and your week</string>
+    <string name="w_mini_status">Mini status</string>
+    <string name="w_mini_status_desc">Free or in focus, with a ring of dots</string>
+    <string name="w_mini_quick">Mini lock</string>
+    <string name="w_mini_quick_desc">One tap on the button: locked until your key</string>
+    <string name="w_mini_free">Mini screen-free</string>
+    <string name="w_mini_free_desc">Time off your phone today</string>
+    <string name="w_mini_today">Mini screen today</string>
+    <string name="w_mini_today_desc">Today’s screen time and your week</string>
+    <string name="w_mini_focus">Mini focus</string>
+    <string name="w_mini_focus_desc">Focus time today and your week</string>
+    <string name="w_mini_unlocks">Unlocks</string>
+    <string name="w_mini_unlocks_desc">How many times you’ve unlocked today and when</string>
+    <string name="w_mini_vs">Vs yesterday</string>
+    <string name="w_mini_vs_desc">Screen time today vs yesterday at the same hour</string>
+    <string name="w_mini_top">Top app</string>
+    <string name="w_mini_top_desc">The app you use most today and its share</string>
+
+    <!-- Widgets: text drawn inside (shown in capitals) -->
+    <string name="w_free_big">Free</string>
+    <plurals name="w_apps_listed">
+        <item quantity="one">%d app listed</item>
+        <item quantity="other">%d apps listed</item>
+    </plurals>
+    <string name="w_focusing">In focus</string>
+    <string name="w_until_key">until your key</string>
+    <string name="w_left">left</string>
+    <string name="w_schedule">schedule</string>
+    <string name="w_until_time">Until %s</string>
+    <string name="w_or_tap_key">or tap your key</string>
+    <string name="w_schedule_until">Schedule ends %s</string>
+    <string name="w_tap_key">Tap your key</string>
+    <string name="w_to_exit">to unlock</string>
+    <string name="w_key_btn">Key</string>
+    <string name="w_screen_free">Screen-free</string>
+    <string name="w_need_usage">grant usage access</string>
+    <string name="w_today_pct">today · %d%%</string>
+    <string name="w_screen_today">Screen today</string>
+    <string name="w_avg">Avg %s</string>
+    <string name="w_vs_avg">%s%% vs avg</string>
+    <string name="w_today_hours">Today by hour</string>
+    <plurals name="w_unlocks">
+        <item quantity="one">%d unlock</item>
+        <item quantity="other">%d unlocks</item>
+    </plurals>
+    <string name="w_peak">peak %02dh</string>
+    <string name="w_limits_today">Today’s limits</string>
+    <string name="w_no_limits">No limits</string>
+    <string name="w_tap_to_add">tap to add one</string>
+    <string name="w_focus_today">Focus today</string>
+    <string name="w_avoided_stopped">%1$d avoided · %2$d stopped</string>
+    <string name="w_unlocks_title">Unlocks</string>
+    <string name="w_vs_yesterday">Vs yesterday</string>
+    <string name="w_top_app">Top app</string>
+
+    <!-- Parental control -->
+    <string name="sec_parental">Parental control</string>
+    <string name="parental">Parental control</string>
+    <string name="parental_sub">A PIN so a child can’t relax the rules</string>
+    <string name="parental_on_sub">Relaxing any rule asks for the PIN</string>
+    <string name="parental_intro">For a child’s or teenager’s phone. Everything that relaxes the rules will ask for a PIN that only you know.</string>
+    <string name="parental_f1_t">Nothing gets relaxed without the PIN</string>
+    <string name="parental_f1_s">Unblocking apps, lengthening limits, editing schedules or changing the key.</string>
+    <string name="parental_f2_t">You keep the key</string>
+    <string name="parental_f2_s">Instead of the 10-minute emergency countdown, an adult unlocks with the PIN.</string>
+    <string name="parental_f3_t">Protected Settings</string>
+    <string name="parental_f3_s">Optional: Android Settings, Play Store and uninstalling also ask for the PIN, so the service can’t be switched off.</string>
+    <string name="parental_f4_t">Log</string>
+    <string name="parental_f4_s">If the service is switched off or someone tries a wrong PIN, it gets written down.</string>
+    <string name="pin_create_btn">Create PIN</string>
+    <string name="guard_system">Protect Settings and uninstalling</string>
+    <string name="guard_system_sub">Settings, Play Store and the installer ask for the PIN</string>
+    <string name="parental_log">Log</string>
+    <string name="parental_log_sub">Service switched off, wrong PINs</string>
+    <string name="parental_log_empty">Nothing to report.</string>
+    <string name="parental_tips">How to make it airtight</string>
+    <string name="parental_tips_body">1. Set a PIN that only you know.\n2. Keep the key yourself: it unlocks everything, just like the PIN.\n3. Turn on “Protect Settings and uninstalling”. Without the PIN nobody can switch off the Tapa service or uninstall it.\n4. Turn on strict mode and choose apps and schedules (a night schedule, for example).\n5. Check the log now and then: if the service was switched off, you’ll see when.\n\nWhat Tapa can’t prevent on its own: restarting in safe mode (it disables apps like Tapa until the next restart) or a factory reset. If you need it airtight, combine Tapa with Google Family Link, which manages the child’s account from your phone.</string>
+    <string name="parental_tips_body_play">1. Set a PIN that only you know.\n2. Keep the key yourself: it unlocks everything, just like the PIN.\n3. Choose apps and schedules (a night schedule, for example).\n4. Check the log now and then: if the service was switched off, you’ll see when.\n\nThis version (Google Play) can’t protect Android Settings, because Google doesn’t allow it. To stop the service being switched off or Tapa being uninstalled, use the version from GitHub or F-Droid, or combine Tapa with Google Family Link.</string>
+    <string name="pin_change">Change PIN</string>
+    <string name="parental_off">Remove parental control</string>
+    <string name="parental_removed">Parental control removed</string>
+    <string name="pin_enter_title">Parental PIN</string>
+    <string name="pin_enter_sub">Ask an adult to enter it.</string>
+    <string name="pin_create_title">Create a PIN</string>
+    <string name="pin_create_sub">4 digits that only you know.</string>
+    <string name="pin_repeat">Enter it again</string>
+    <string name="pin_saved">PIN saved</string>
+    <string name="pin_mismatch">They don’t match. Start again.</string>
+    <plurals name="pin_wrong">
+        <item quantity="one">Wrong PIN. %d try left</item>
+        <item quantity="other">Wrong PIN. %d tries left</item>
+    </plurals>
+    <string name="pin_wait">Too many tries. Wait %s</string>
+    <string name="pin_unlock_title">Unlock with PIN</string>
+    <string name="pin_unlock_btn">Adult PIN</string>
+    <string name="pin_guard_title">Protected by parental control</string>
+    <string name="pin_guard_sub">Enter the PIN to open %s.</string>
+    <string name="pin_guard_foot">The key works too</string>
+    <string name="log_service_off">%1$s · Tapa service switched off for %2$s</string>
+    <string name="log_wrong_pin">%s · wrong PIN</string>
+</resources>
