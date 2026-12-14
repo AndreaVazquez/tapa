@@ -52,7 +52,7 @@ final class TapaShieldConfig: ShieldConfigurationDataSource {
             sub = L("To unlock, open Tapa and tap your key.") + "\n" + L("Attempts today: %d", s.attemptsToday)
         case .limit:
             title = L("Today’s limit reached")
-            sub = L("You’ve used up your time on %@. In Tapa, your key gives you 15 more minutes.", app)
+            sub = L("You’ve used up your time on %@. In Tapa, your key gives you 10 more minutes; then the limit is back.", app)
         case .pause:
             // la pausa: primero respira; el botón de abrir sólo funciona pasados unos segundos
             if let t = token {

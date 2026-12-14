@@ -94,7 +94,7 @@ open class WData(private val c: Context, val now: Long = System.currentTimeMilli
     open val avoided: Int by lazy { s.avoidedToday }
     open val attempts: Int by lazy { s.attemptsToday }
     open val limits: List<Triple<String, Int, Long>> by lazy {
-        s.limits.map { (pkg, min) -> Triple(c.appName(pkg), min, todayUsage.perApp[pkg] ?: 0L) }
+        s.limitsToday.map { (pkg, min) -> Triple(c.appName(pkg), min, todayUsage.perApp[pkg] ?: 0L) }
             .sortedByDescending { (_, min, ms) -> ms.toDouble() / (min * 60_000L) }
     }
     val dayStart get() = Usage.startOfDay()

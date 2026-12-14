@@ -22,13 +22,26 @@ struct Schedule: Codable, Hashable {
     static var letters: [String] { L("M T W T F S S").split(separator: " ").map(String.init) }
 }
 
-/// Límite diario para unas apps.
+/// Día de la semana: 0 = lunes … 6 = domingo.
+func weekdayIndex(_ date: Date = .now) -> Int { (Calendar.current.component(.weekday, from: date) + 5) % 7 }
+
+/// Límite diario para unas apps, con excepciones por día de la semana.
 struct LimitRule: Codable, Identifiable, Equatable {
     var id = UUID()
     var selection: FamilyActivitySelection
+    /// Límite general en minutos.
     var minutes: Int
+    /// Excepciones por día (0 = lunes); un 0 quiere decir «sin límite ese día». Opcional para leer reglas antiguas.
+    var days: [Int: Int]?
 
-    static func == (a: LimitRule, b: LimitRule) -> Bool { a.id == b.id && a.minutes == b.minutes && a.selection == b.selection }
+    /// Límite de un día (0 = sin límite).
+    func minutes(on day: Int) -> Int { days?[day] ?? minutes }
+    var today: Int { minutes(on: weekdayIndex()) }
+    var variesByDay: Bool { !(days ?? [:]).isEmpty }
+
+    static func == (a: LimitRule, b: LimitRule) -> Bool {
+        a.id == b.id && a.minutes == b.minutes && (a.days ?? [:]) == (b.days ?? [:]) && a.selection == b.selection
+    }
 }
 
 struct LogEntry: Codable, Identifiable {
@@ -112,6 +125,10 @@ final class Store {
     var reachedToday: Set<String> { Set(d.stringArray(forKey: "reached_" + Store.dayKey()) ?? []) }
     func markReached(_ id: String) {
         d.set(Array(reachedToday.union([id])), forKey: "reached_" + Store.dayKey())
+    }
+    /// Al aflojar con la llave un límite ya cumplido, deja de contar como agotado hasta que se llegue al nuevo.
+    func unmarkReached(_ id: String) {
+        d.set(Array(reachedToday.subtracting([id])), forKey: "reached_" + Store.dayKey())
     }
 
     /// Pases temporales: tras la pausa (clave = token) y tras pasar la llave con el límite agotado (clave = id del límite).

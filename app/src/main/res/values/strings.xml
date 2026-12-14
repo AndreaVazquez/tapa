@@ -44,7 +44,7 @@
     <string name="toast_locked_until_key">Locked until you tap your key</string>
     <string name="toast_wrong_key">That’s not your key</string>
     <string name="toast_unlocked">Unlocked</string>
-    <string name="toast_15_more">15 more minutes</string>
+    <string name="toast_10_more">10 more minutes</string>
     <string name="toast_cant_change_key">You can’t change your key while locked</string>
     <string name="toast_key_paired">Key paired</string>
     <string name="toast_tap_key_back">Hold your key to the back of your phone</string>
@@ -199,7 +199,7 @@
     <string name="opt_pause_t">Breathing pause</string>
     <string name="opt_pause_s" formatted="false">6 seconds before opening it. Cuts openings by up to 57%.</string>
     <string name="daily_limit">Daily limit</string>
-    <string name="daily_limit_sub">When you reach it, the app closes. Only your key gives you 15 more minutes.</string>
+    <string name="daily_limit_sub">When you reach it, the app closes. Your key gives you 10 more minutes, then the limit is back.</string>
     <string name="no_limit">No limit</string>
     <string name="limit_over">You’ve already passed today’s limit: it will close next time you open it.</string>
     <string name="limit_progress">Today you’ve used %1$s of %2$s. %3$s left.</string>
@@ -213,7 +213,7 @@
     <string name="block_go_home">Back to home</string>
     <string name="block_limit_title">Today’s limit reached</string>
     <string name="block_limit_sub">You’ve had your %1$s of %2$s. More tomorrow.</string>
-    <string name="block_limit_foot">Do you really need it? Your key gives you 15 more minutes</string>
+    <string name="block_limit_foot">Do you really need it? Your key gives you 10 more minutes</string>
     <string name="block_breathe">Breathe</string>
     <string name="block_about_to_open">You’re about to open %s</string>
     <string name="block_still_want">Still want to go in?</string>
@@ -402,4 +402,22 @@
     <string name="pin_guard_foot">The key works too</string>
     <string name="log_service_off">%1$s · Tapa service switched off for %2$s</string>
     <string name="log_wrong_pin">%s · wrong PIN</string>
+
+    <!-- Limits by day and limits already used up -->
+    <string name="by_day">By day</string>
+    <string name="by_day_sub">Tap a day to give it a different limit, such as more time on Saturdays.</string>
+    <string-array name="day_names">
+        <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>
+    </string-array>
+    <string name="limit_on_day">Limit on %s</string>
+    <string name="day_same">Same as the other days: %s.</string>
+    <string name="day_same_short">As usual</string>
+    <string name="day_no_limit">None</string>
+    <string name="no_limit_today">No limit today.</string>
+    <string name="rule_limit_today">%s today</string>
+    <string name="rule_no_limit_today">no limit today</string>
+    <string name="key_to_change_t">Today’s limit is used up</string>
+    <string name="key_to_change_s">To loosen it, hold your key to the back of your phone.</string>
+    <string name="key_to_change_unpaired">Today’s limit is used up. Without a paired key it can’t be loosened until tomorrow.</string>
+    <string name="key_nfc_off">Turn on NFC to read your key.</string>
 </resources>

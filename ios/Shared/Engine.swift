@@ -26,8 +26,10 @@ extension ManagedSettingsStore.Name {
 extension DeviceActivityName {
     static let timer = Self("timer")
     static let emergency = Self("emergency")
-    /// De 00:00 a 23:59, con un evento por límite diario.
+    /// Versión antigua: un solo día para todos los límites.
     static let daily = Self("daily")
+    /// Un día de la semana (0 = lunes), con un evento por límite que tenga tiempo ese día.
+    static func day(_ d: Int) -> Self { Self("daily.\(d)") }
     static let pausePass = Self("pass.pause")
     static let limitPass = Self("pass.limit")
     static func schedule(_ i: Int) -> Self { Self("schedule.\(i)") }
@@ -39,8 +41,10 @@ extension DeviceActivityName {
  */
 enum Engine {
     static let emergencyWait: TimeInterval = 10 * 60
-    /// iOS no deja tramos de DeviceActivity de menos de 15 min: los pases duran eso.
+    /// Pase tras la pausa para respirar. iOS no deja tramos de DeviceActivity de menos de 15 min.
     static let passTime: TimeInterval = 15 * 60
+    /// Lo que da la llave con el límite agotado; después vuelve el límite.
+    static let limitPassTime: TimeInterval = 10 * 60
 
     // ═══════════ Estado ═══════════
 
@@ -139,7 +143,7 @@ enum Engine {
     static func grantLimitPass(_ ruleId: UUID) {
         let s = Store.shared
         var p = s.limitPasses
-        p[ruleId.uuidString] = Date().addingTimeInterval(passTime).timeIntervalSince1970
+        p[ruleId.uuidString] = Date().addingTimeInterval(limitPassTime).timeIntervalSince1970
         s.limitPasses = p
         applyLimits()
         syncOneShots()
@@ -210,27 +214,39 @@ enum Engine {
         }
     }
 
-    /// Un día entero con un evento por límite: al llegar al tiempo, el monitor tapa esas apps.
+    /**
+     * Siete días que se repiten cada semana, cada uno con los límites de ese día: así un límite puede
+     * ser distinto el sábado. Al llegar al tiempo, el monitor tapa esas apps.
+     */
     static func syncLimits() {
         let c = DeviceActivityCenter()
-        c.stopMonitoring([.daily])
+        c.stopMonitoring([.daily] + (0..<7).map(DeviceActivityName.day))
         let limits = Store.shared.limits
         guard !limits.isEmpty else { return }
-        var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
-        for r in limits {
-            events[DeviceActivityEvent.Name("limit.\(r.id.uuidString)")] = DeviceActivityEvent(
-                applications: r.selection.applicationTokens,
-                categories: r.selection.categoryTokens,
-                webDomains: r.selection.webDomainTokens,
-                threshold: DateComponents(minute: r.minutes)
+        for d in 0..<7 {
+            var events: [DeviceActivityEvent.Name: DeviceActivityEvent] = [:]
+            for r in limits {
+                let m = r.minutes(on: d)
+                guard m > 0 else { continue }
+                let name = DeviceActivityEvent.Name("limit.\(r.id.uuidString)")
+                // includesPastActivity: si se vuelve a programar a media tarde, cuenta lo ya usado hoy
+                if #available(iOS 17.4, *) {
+                    events[name] = DeviceActivityEvent(applications: r.selection.applicationTokens, categories: r.selection.categoryTokens,
+                                                       webDomains: r.selection.webDomainTokens, threshold: DateComponents(minute: m), includesPastActivity: true)
+                } else {
+                    events[name] = DeviceActivityEvent(applications: r.selection.applicationTokens, categories: r.selection.categoryTokens,
+                                                       webDomains: r.selection.webDomainTokens, threshold: DateComponents(minute: m))
+                }
+            }
+            guard !events.isEmpty else { continue }
+            let weekday = (d + 1) % 7 + 1   // Calendar: 1 = domingo, 2 = lunes…
+            let schedule = DeviceActivitySchedule(
+                intervalStart: DateComponents(hour: 0, minute: 0, weekday: weekday),
+                intervalEnd: DateComponents(hour: 23, minute: 59, second: 59, weekday: weekday),
+                repeats: true
             )
+            try? c.startMonitoring(.day(d), during: schedule, events: events)
         }
-        let day = DeviceActivitySchedule(
-            intervalStart: DateComponents(hour: 0, minute: 0),
-            intervalEnd: DateComponents(hour: 23, minute: 59, second: 59),
-            repeats: true
-        )
-        try? c.startMonitoring(.daily, during: day, events: events)
     }
 
     /// Fin del temporizador, de la emergencia y de los pases.

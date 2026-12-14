@@ -16,7 +16,8 @@ Funciona en Android y en iOS, no tiene cuentas ni servidores y nada de lo que ha
 | Temporizador: 30 min, 1 h, 2 h o a medida | Sí | Sí |
 | Horarios semanales (por ejemplo, uno de noche) | Sí | Sí |
 | Pausa para respirar antes de abrir una app | Pantalla de 6 segundos y después *Mejor no* o 10 minutos de uso | La pantalla de bloqueo pide respirar; *Abrir* funciona pasados 6 segundos y dura 15 minutos |
-| Límite diario por app; la llave da 15 minutos más | Sí | Sí |
+| Límite diario por app, con un límite distinto para cualquier día de la semana (por ejemplo, más tiempo los sábados) | Sí | Sí |
+| Cuando se agota un límite, la llave da 10 minutos más y después vuelve; aflojar un límite ya cumplido pide la llave | Sí | Sí |
 | Desbloqueo de emergencia tras 10 minutos de espera | Sí | Sí |
 | Modo estricto | Mientras está bloqueado, ni Ajustes ni desinstalar (no está en la versión de Google Play) | Mientras está bloqueado no se puede borrar ninguna app |
 | Control parental con PIN | Sí, y opcionalmente protege Ajustes, Play Store y el instalador | Sí, y se puede autorizar con En familia |

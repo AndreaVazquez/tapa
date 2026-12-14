@@ -102,7 +102,7 @@ struct AppsView: View {
         let reached = s.reachedToday
         if list.isEmpty {
             Card(padding: 18) {
-                Text(L("When you reach the time you chose, the app closes until tomorrow. Only your key gives you 15 more minutes."))
+                Text(L("When you reach the time you chose, the app closes. Your key gives you 10 more minutes, then the limit is back. You can give each day of the week its own limit."))
                     .font(.system(size: 14)).foregroundStyle(C.dim)
             }
         } else {
@@ -117,12 +117,12 @@ struct AppsView: View {
                         }
                         Spacer()
                         if reached.contains(r.id.uuidString) {
-                            Button(L("+15 min with key")) {
-                                model.scanKey { Engine.grantLimitPass(r.id); model.say(L("15 more minutes")); model.changed() }
+                            Button(L("+10 min with key")) {
+                                model.scanKey { Engine.grantLimitPass(r.id); model.say(L("10 more minutes")); model.changed() }
                             }
                             .font(.system(size: 13, weight: .medium)).foregroundStyle(C.accent)
                         }
-                        Text(Fmt.shortDur(r.minutes) + L("/day")).font(.system(size: 14, weight: .medium)).foregroundStyle(reached.contains(r.id.uuidString) ? C.accent : C.dim)
+                        Text(r.variesByDay ? (r.today > 0 ? L("%@ today", Fmt.shortDur(r.today)) : L("no limit today")) : Fmt.shortDur(r.minutes) + L("/day")).font(.system(size: 14, weight: .medium)).foregroundStyle(reached.contains(r.id.uuidString) ? C.accent : C.dim)
                     }
                     .padding(.horizontal, 18).padding(.vertical, 14)
                     .contentShape(Rectangle())
@@ -144,11 +144,12 @@ struct LimitSheet: View {
     @EnvironmentObject var model: Model
     @Environment(\.dismiss) private var dismiss
     @State private var minutes = 30
+    @State private var days: [Int: Int] = [:]
     private let options = [15, 30, 45, 60, 90, 120, 180]
 
     var body: some View {
         SheetBox(title: L("Daily limit")) {
-            Text(L("When you reach it, the app closes. Only your key gives you 15 more minutes.")).font(.system(size: 13)).foregroundStyle(C.dim).padding(.bottom, 16)
+            Text(L("When you reach it, the app closes. Your key gives you 10 more minutes, then the limit is back.")).font(.system(size: 13)).foregroundStyle(C.dim).padding(.bottom, 16)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                 ForEach(options, id: \.self) { m in
                     Button { minutes = m } label: {
@@ -160,34 +161,79 @@ struct LimitSheet: View {
                     .buttonStyle(.plain)
                 }
             }
+
+            // excepciones por día: «más tiempo los sábados»
+            Text(L("By day").uppercased()).font(.system(size: 11, weight: .semibold)).kerning(1.3).foregroundStyle(C.dim).padding(.top, 24).padding(.bottom, 4)
+            Text(L("Tap a day to give it a different limit, such as more time on Saturdays.")).font(.system(size: 12)).foregroundStyle(C.dim).padding(.bottom, 12)
+            HStack(spacing: 0) {
+                ForEach(0..<7, id: \.self) { d in
+                    Menu {
+                        Button(L("As usual")) { days[d] = nil }
+                        Button(L("No limit")) { days[d] = 0 }
+                        ForEach(options, id: \.self) { m in Button(Fmt.shortDur(m)) { days[d] = m } }
+                    } label: {
+                        VStack(spacing: 4) {
+                            Text(Schedule.letters[d]).font(.system(size: 14, weight: .medium)).foregroundStyle(d == weekdayIndex() ? C.text : C.dim)
+                            Text(days[d].map { $0 == 0 ? L("None") : Fmt.shortDur($0) } ?? "·")
+                                .font(.system(size: 11, weight: .medium)).foregroundStyle(days[d] == nil ? C.faint : C.accent).lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 10)
+                    }
+                }
+            }
+            .background(C.surface2, in: RoundedRectangle(cornerRadius: 14))
+
             BigButton(label: L("Save")) { save() }.padding(.top, 24)
             if !draft.isNew {
                 BigButton(label: L("Remove limit"), style: .ghost) { remove() }.padding(.top, 8)
             }
         }
-        .presentationDetents([.medium, .large])
-        .onAppear { minutes = draft.rule.minutes }
+        .presentationDetents([.large])
+        .onAppear { minutes = draft.rule.minutes; days = draft.rule.days ?? [:] }
+    }
+
+    /// Pasar de un límite a otro afloja si lo quita o lo alarga.
+    private func looser(_ from: Int, _ to: Int) -> Bool { from != 0 && (to == 0 || to > from) }
+
+    /**
+     * Endurecer siempre se puede. Aflojar no se puede con el bloqueo puesto, pide el PIN con control
+     * parental y, si el límite de hoy ya se ha cumplido, pide además la llave.
+     */
+    private func change(to new: LimitRule?) {
+        let old = draft.rule
+        let today = weekdayIndex()
+        let newOn = { (d: Int) in new?.minutes(on: d) ?? 0 }
+        let anyLooser = !draft.isNew && (0..<7).contains { looser(old.minutes(on: $0), newOn($0)) }
+        let todayLooser = !draft.isNew && looser(old.today, newOn(today))
+        if anyLooser && model.state.locked { model.say(L("Locked: you can only add restrictions")); return }
+        let commit = {
+            var l = Store.shared.limits
+            if let r = new {
+                if let i = l.firstIndex(where: { $0.id == r.id }) { l[i] = r } else { l.append(r) }
+            } else {
+                l.removeAll { $0.id == old.id }
+            }
+            Store.shared.limits = l
+            // aflojado con la llave: deja de contar como agotado hasta que se llegue al nuevo límite
+            if todayLooser { Store.shared.unmarkReached(old.id.uuidString) }
+            Engine.syncLimits(); model.changed(); dismiss()
+        }
+        let withPin = { if anyLooser { model.guarded { commit() } } else { commit() } }
+        if todayLooser && Store.shared.reachedToday.contains(old.id.uuidString) {
+            guard Store.shared.tagId != nil else { model.say(L("Today’s limit is used up. Without a paired key it can’t be loosened until tomorrow.")); return }
+            model.say(L("Today’s limit is used up: tap your key to loosen it"))
+            model.scanKey { withPin() }
+        } else {
+            withPin()
+        }
     }
 
     private func save() {
-        // alargar un límite es aflojar
-        let looser = !draft.isNew && minutes > draft.rule.minutes
-        if looser && model.state.locked { model.say(L("Locked: you can only add restrictions")); return }
-        let apply = {
-            var l = Store.shared.limits
-            var r = draft.rule; r.minutes = minutes
-            if let i = l.firstIndex(where: { $0.id == r.id }) { l[i] = r } else { l.append(r) }
-            Store.shared.limits = l
-            Engine.syncLimits(); model.changed(); dismiss()
-        }
-        if looser { model.guarded { apply() } } else { apply() }
+        var r = draft.rule
+        r.minutes = minutes
+        r.days = days.isEmpty ? nil : days
+        change(to: r)
     }
 
-    private func remove() {
-        if model.state.locked { model.say(L("Locked: you can only add restrictions")); return }
-        model.guarded {
-            Store.shared.limits.removeAll { $0.id == draft.rule.id }
-            Engine.syncLimits(); model.changed(); dismiss()
-        }
-    }
+    private func remove() { change(to: nil) }
 }

@@ -41,7 +41,7 @@
     <string name="toast_locked_until_key">Bloqueado hasta pasar la llave</string>
     <string name="toast_wrong_key">Esa no es tu llave</string>
     <string name="toast_unlocked">Desbloqueado</string>
-    <string name="toast_15_more">15 min más</string>
+    <string name="toast_10_more">10 min más</string>
     <string name="toast_cant_change_key">No puedes cambiar de llave mientras está bloqueado</string>
     <string name="toast_key_paired">Llave vinculada</string>
     <string name="toast_tap_key_back">Acerca tu llave a la parte trasera del móvil</string>
@@ -196,7 +196,7 @@
     <string name="opt_pause_t">Pausa para respirar</string>
     <string name="opt_pause_s" formatted="false">6 segundos antes de abrirla. Reduce las aperturas hasta un 57 %.</string>
     <string name="daily_limit">Límite diario</string>
-    <string name="daily_limit_sub">Al llegar, la app se cierra. Sólo la llave te da 15 min más.</string>
+    <string name="daily_limit_sub">Al llegar, la app se cierra. La llave te da 10 min más y después vuelve el límite.</string>
     <string name="no_limit">Sin límite</string>
     <string name="limit_over">Hoy ya has pasado el límite: la próxima vez que la abras se cerrará.</string>
     <string name="limit_progress">Hoy llevas %1$s de %2$s. Te quedan %3$s.</string>
@@ -210,7 +210,7 @@
     <string name="block_go_home">Volver al inicio</string>
     <string name="block_limit_title">Límite de hoy alcanzado</string>
     <string name="block_limit_sub">Ya llevas tus %1$s de %2$s. Mañana más.</string>
-    <string name="block_limit_foot">¿De verdad lo necesitas? La llave te da 15 min más</string>
+    <string name="block_limit_foot">¿De verdad lo necesitas? La llave te da 10 min más</string>
     <string name="block_breathe">Respira</string>
     <string name="block_about_to_open">Vas a abrir %s</string>
     <string name="block_still_want">¿Sigues queriendo entrar?</string>
@@ -405,4 +405,22 @@
     <string name="pin_guard_foot">La llave también sirve</string>
     <string name="log_service_off">%1$s · servicio de Tapa apagado %2$s</string>
     <string name="log_wrong_pin">%s · PIN incorrecto</string>
+
+    <!-- Límites por día y límites ya cumplidos -->
+    <string name="by_day">Según el día</string>
+    <string name="by_day_sub">Toca un día para darle otro límite; por ejemplo, más tiempo los sábados.</string>
+    <string-array name="day_names">
+        <item>lunes</item><item>martes</item><item>miércoles</item><item>jueves</item><item>viernes</item><item>sábado</item><item>domingo</item>
+    </string-array>
+    <string name="limit_on_day">Límite del %s</string>
+    <string name="day_same">Como los demás días: %s.</string>
+    <string name="day_same_short">Como siempre</string>
+    <string name="day_no_limit">Sin</string>
+    <string name="no_limit_today">Hoy no tiene límite.</string>
+    <string name="rule_limit_today">%s hoy</string>
+    <string name="rule_no_limit_today">sin límite hoy</string>
+    <string name="key_to_change_t">El límite de hoy ya está cumplido</string>
+    <string name="key_to_change_s">Para aflojarlo, acerca tu llave a la parte trasera del móvil.</string>
+    <string name="key_to_change_unpaired">El límite de hoy ya está cumplido. Sin una llave vinculada no se puede aflojar hasta mañana.</string>
+    <string name="key_nfc_off">Enciende el NFC para leer la llave.</string>
 </resources>

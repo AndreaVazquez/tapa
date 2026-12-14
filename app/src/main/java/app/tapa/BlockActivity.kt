@@ -16,7 +16,7 @@ import android.widget.TextView
 /**
  * Pantalla que tapa una app. Tres modos:
  *  - lock:  bloqueada hasta pasar la llave (o fin de temporizador/horario).
- *  - limit: límite diario alcanzado; la llave da 15 min extra.
+ *  - limit: límite diario alcanzado; la llave da 10 min extra y luego vuelve a taparse.
  *  - pause: 6 s respirando y luego eliges: "mejor no" o abrir 10 min.
  *  - pin:   control parental; Ajustes, tienda o instalador piden el PIN (o la llave).
  */
@@ -26,7 +26,8 @@ class BlockActivity : Activity(), NfcAdapter.ReaderCallback {
         const val EXTRA_MODE = "mode"
         const val PAUSE_MS = 6_000L
         const val PASS_PAUSE = 10 * 60_000L
-        const val PASS_LIMIT = 15 * 60_000L
+        /** Lo que da la llave con el límite agotado; después el límite vuelve. */
+        const val PASS_LIMIT = 10 * 60_000L
     }
 
     private val h = Handler(Looper.getMainLooper())
@@ -124,7 +125,7 @@ class BlockActivity : Activity(), NfcAdapter.ReaderCallback {
                 ringIcon.setImageResource(R.drawable.ic_lock)
                 ringIcon.visibility = android.view.View.VISIBLE
                 titleTv.text = s(R.string.block_limit_title)
-                subTv.text = s(R.string.block_limit_sub, MainActivity.shortDur(store.limits[pkg] ?: 0), name)
+                subTv.text = s(R.string.block_limit_sub, MainActivity.shortDur(store.limitToday(pkg)), name)
                 footTv.text = s(R.string.block_limit_foot)
                 actions.addView(button(s(R.string.close)) { store.addAvoided(); goHome() }, lp())
             }
@@ -213,7 +214,7 @@ class BlockActivity : Activity(), NfcAdapter.ReaderCallback {
             ring.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             when (mode) {
                 BlockerService.MODE_LOCK -> { Lock.unlockAll(this); toast(R.string.toast_unlocked) }
-                BlockerService.MODE_LIMIT -> { store.setLimitPass(pkg, System.currentTimeMillis() + PASS_LIMIT); toast(R.string.toast_15_more) }
+                BlockerService.MODE_LIMIT -> { store.setLimitPass(pkg, System.currentTimeMillis() + PASS_LIMIT); toast(R.string.toast_10_more) }
                 // la llave la guarda el adulto: también abre lo protegido por el PIN
                 BlockerService.MODE_PIN -> store.pinPassUntil = System.currentTimeMillis() + Parental.PASS_MS
                 else -> store.setPass(pkg, System.currentTimeMillis() + PASS_PAUSE)

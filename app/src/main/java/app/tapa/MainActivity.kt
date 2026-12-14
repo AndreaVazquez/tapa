@@ -41,6 +41,8 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         private val MODES = listOf(0, 30, 60, 120, -1)
         /** 0 = sin límite; OTHER = a medida (abre un selector) */
         private const val OTHER = -1
+        /** En el límite de un día: «como los demás días». */
+        private const val SAME_AS_BASE = -2
         private val LIMITS = listOf(0, 15, 30, 45, 60, 90, 120, 180, OTHER)
         fun shortDur(m: Int) = if (m < 60) "$m min" else if (m % 60 == 0) "${m / 60} h" else "${m / 60} h ${m % 60}"
     }
@@ -52,6 +54,9 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     private var setupKey = ""
     private var selectedMin = 0            // 0 = hasta pasar la llave
     private var pairSheet: Dialog? = null
+    /** Acción que espera a que se pase la llave (por ejemplo, aflojar un límite ya cumplido). */
+    private var keyWaiter: (() -> Unit)? = null
+    private var keySheet: Dialog? = null
     private var apps: List<AppItem> = emptyList()
     private val appRows = mutableListOf<AppRow>()
     private var todayUsage: Map<String, Long> = emptyMap()
@@ -165,6 +170,10 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     private fun onTag(id: String) {
         val locked = Lock.state(this).locked
         ring.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        keyWaiter?.let { waiting ->
+            if (id == store.tagId) { keyWaiter = null; keySheet?.dismiss(); waiting() } else toast(R.string.toast_wrong_key)
+            return
+        }
         when {
             onboarding != null && onboarding?.pairing != true -> return
             onboarding != null || pairSheet != null || store.tagId == null -> {
@@ -671,6 +680,23 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         }
     }
 
+    /** Pide pasar la llave antes de f. Sin llave vinculada no hay forma: explica por qué y no hace nada. */
+    private fun withKey(title: String, sub: String, unpaired: String, f: () -> Unit) {
+        if (store.tagId == null) { sheet(title) { addView(text(unpaired, 14f, C.DIM)); addView(button(s(R.string.ok_got_it), Btn.SECONDARY) { it.dismiss() }.margins(t = dp(24))) }; return }
+        keyWaiter = f
+        keySheet = sheet {
+            val r = RingView(this@MainActivity).apply { color = C.ACCENT; pulsing = true; setLabel("", ""); setProgress(0f, false) }
+            val frame = FrameLayout(this@MainActivity)
+            frame.addView(r, FrameLayout.LayoutParams(dp(150), dp(150), Gravity.CENTER))
+            frame.addView(icon(R.drawable.ic_nfc, C.TEXT, 44), FrameLayout.LayoutParams(dp(44), dp(44), Gravity.CENTER))
+            addView(frame, lp(h = dp(170)))
+            addView(text(title, 22f, font = F.medium).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, 0) }, lp())
+            addView(text(if (nfcOn()) sub else s(R.string.key_nfc_off), 14f, C.DIM).apply { gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(24)) }, lp())
+            addView(button(s(R.string.cancel), Btn.GHOST) { it.dismiss() }, lp())
+            it.setOnDismissListener { keyWaiter = null; keySheet = null }
+        }
+    }
+
     /**
      * Aviso destacado que exige Google Play antes de mandar a activar un servicio de accesibilidad:
      * qué datos usa, para qué, y un «Acepto» explícito. Cerrar el panel no cuenta como aceptar.
@@ -716,6 +742,39 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
                 it.dismiss(); refresh()
             }.margins(t = dp(10)))
         }
+    }
+
+    /** Límite de un día de la semana. onPick(null) = como los demás días; 0 = sin límite. */
+    private fun dayLimitSheet(dayName: String, current: Int?, base: Int, onPick: (Int?) -> Unit) = sheet(s(R.string.limit_on_day, dayName)) { d ->
+        val options = listOf(SAME_AS_BASE, 0, 15, 30, 45, 60, 90, 120, OTHER)
+        val sameLabel = s(R.string.day_same, if (base == 0) s(R.string.no_limit).lowercase() else shortDur(base))
+        val r = col()
+        options.chunked(3).forEachIndexed { ri, chunk ->
+            val line = row()
+            chunk.forEachIndexed { ci, m ->
+                val on = when (m) { SAME_AS_BASE -> current == null; OTHER -> current != null && current != 0 && current !in options; else -> current == m }
+                val label = when (m) {
+                    SAME_AS_BASE -> s(R.string.day_same_short); 0 -> s(R.string.no_limit)
+                    OTHER -> if (on) shortDur(current!!) else s(R.string.other); else -> shortDur(m)
+                }
+                val t = text(label, 14f, if (on) C.BG else C.TEXT, F.medium).apply {
+                    gravity = Gravity.CENTER; setSingleLine(true); setPadding(0, dp(13), 0, dp(13))
+                    background = ripple(rounded(if (on) C.TEXT else C.SURFACE2, dpf(12)), dpf(12), onLight = on)
+                    tap {
+                        when (m) {
+                            SAME_AS_BASE -> { d.dismiss(); onPick(null) }
+                            OTHER -> pickDuration(s(R.string.limit_on_day, dayName), current?.takeIf { it > 0 } ?: 60) { v -> d.dismiss(); onPick(v) }
+                            else -> { d.dismiss(); onPick(m) }
+                        }
+                    }
+                }
+                line.addView(t, lp(0, weight = 1f).apply { if (ci < 2) rightMargin = dp(8) })
+            }
+            r.addView(line, lp().apply { if (ri > 0) topMargin = dp(8) })
+        }
+        addView(text(sameLabel, 13f, C.DIM).apply { setPadding(dp(4), 0, 0, dp(14)) })
+        addView(r, lp())
+        addView(button(s(R.string.cancel), Btn.GHOST) { d.dismiss() }.margins(t = dp(16)))
     }
 
     private fun picker(min: Int, max: Int, value: Int, labels: Array<String>? = null) = NumberPicker(this).apply {
@@ -939,7 +998,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         val list = card(0)
         if (top.isEmpty()) list.addView(text(s(R.string.usage_no_data), 14f, C.DIM).apply { setPadding(dp(18), dp(18), dp(18), dp(18)) })
         val topMax = top.firstOrNull()?.value ?: 1L
-        val limits = store.limits
+        val limits = store.limitsToday
         val icons = apps.associate { it.pkg to it.icon }
         top.forEachIndexed { i, (pkg, ms) ->
             if (i > 0) list.addView(divider().margins(l = dp(70)))
@@ -1005,7 +1064,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         filterSeg.items[1].text = if (n > 0) s(R.string.apps_with_rules_n, n) else s(R.string.apps_with_rules)
     }
 
-    private fun hasRules(pkg: String) = pkg in store.blockedApps || pkg in store.pauseApps || store.limits.containsKey(pkg)
+    private fun hasRules(pkg: String) = pkg in store.blockedApps || pkg in store.pauseApps || store.hasLimit(pkg)
 
     private fun loadApps() {
         thread {
@@ -1058,7 +1117,10 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         val rules = mutableListOf<String>()
         if (pkg in store.blockedApps) rules += s(R.string.rule_lock)
         if (pkg in store.pauseApps) rules += s(R.string.rule_pause)
-        store.limits[pkg]?.let { rules += s(R.string.rule_limit, shortDur(it)) }
+        if (store.limitDays[pkg].orEmpty().isNotEmpty()) {
+            val today = store.limitToday(pkg)
+            rules += if (today > 0) s(R.string.rule_limit_today, shortDur(today)) else s(R.string.rule_no_limit_today)
+        } else store.limits[pkg]?.let { rules += s(R.string.rule_limit, shortDur(it)) }
         val used = todayUsage[pkg]
         r.rules.text = rules.joinToString(" · ")
         r.sub.text = when {
@@ -1128,8 +1190,11 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         addView(caption(s(R.string.daily_limit)).apply { setPadding(dp(4), dp(24), 0, dp(4)) })
         addView(text(s(R.string.daily_limit_sub), 12f, C.DIM).apply { setPadding(dp(4), 0, 0, dp(12)) })
         var cur = store.limits[a.pkg] ?: 0
+        val days = store.limitDays[a.pkg].orEmpty().toMutableMap()
+        val today = weekday()
         val hint = text("", 13f, C.DIM).apply { setPadding(dp(4), dp(12), dp(4), 0) }
         val cells = mutableListOf<TextView>()
+        val dayCells = mutableListOf<Pair<TextView, TextView>>()
         val custom = { cur != 0 && cur !in LIMITS }
         fun paint() {
             cells.forEachIndexed { i, t ->
@@ -1139,34 +1204,57 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
                 // la casilla «Otro» enseña el valor a medida cuando lo hay
                 if (LIMITS[i] == OTHER) t.text = if (custom()) shortDur(cur) else s(R.string.other)
             }
+            dayCells.forEachIndexed { d, (letter, value) ->
+                val own = days[d]
+                value.text = when { own == null -> "·"; own == 0 -> s(R.string.day_no_limit); else -> shortDur(own) }
+                value.setTextColor(if (own == null) C.FAINT else C.ACCENT)
+                letter.setTextColor(if (d == today) C.TEXT else C.DIM)
+            }
+            val lim = days[today] ?: cur
             val used = todayUsage[a.pkg] ?: 0L
             hint.text = when {
-                cur == 0 -> ""
-                used >= cur * 60_000L -> s(R.string.limit_over)
-                else -> s(R.string.limit_progress, Lock.dur(used), shortDur(cur), Lock.dur(cur * 60_000L - used))
+                lim == 0 -> if (cur != 0 || days.isNotEmpty()) s(R.string.no_limit_today) else ""
+                used >= lim * 60_000L -> s(R.string.limit_over)
+                else -> s(R.string.limit_progress, Lock.dur(used), shortDur(lim), Lock.dur(lim * 60_000L - used))
             }
             hint.visibility = if (hint.text.isEmpty()) View.GONE else View.VISIBLE
         }
+
+        /**
+         * Cambia el límite general y las excepciones por día. Endurecer siempre se puede. Aflojar
+         * (alargar o quitar) no se puede con el bloqueo puesto, pide el PIN con control parental y,
+         * si el límite de hoy ya se ha cumplido, pide además la llave.
+         */
+        fun change(newBase: Int, newDays: Map<Int, Int>) {
+            if (newBase == cur && newDays == days) return
+            fun eff(base: Int, ds: Map<Int, Int>, d: Int) = ds[d] ?: base
+            fun looser(from: Int, to: Int) = from != 0 && (to == 0 || to > from)
+            val anyLooser = (0..6).any { looser(eff(cur, days, it), eff(newBase, newDays, it)) }
+            if (anyLooser && lockedGuard()) return
+            val commit = {
+                cur = newBase; days.clear(); days.putAll(newDays)
+                store.setLimit(a.pkg, newBase, newDays)
+                appRows.firstOrNull { it.item.pkg == a.pkg }?.let { styleRow(it) }; styleFilters()
+                paint()
+            }
+            val withPin = { if (anyLooser && Parental.needed(this@MainActivity)) askPin { commit() } else commit() }
+            val todayLimit = eff(cur, days, today)
+            val used = if (Usage.hasPermission(this@MainActivity)) Usage.today(this@MainActivity).perApp[a.pkg] ?: 0L else 0L
+            val spent = todayLimit > 0 && used >= todayLimit * 60_000L
+            if (spent && looser(todayLimit, eff(newBase, newDays, today)))
+                withKey(s(R.string.key_to_change_t), s(R.string.key_to_change_s), s(R.string.key_to_change_unpaired)) { withPin() }
+            else withPin()
+        }
+
         LIMITS.chunked(3).forEachIndexed { ri, chunk ->
             val r = row()
             chunk.forEachIndexed { ci, m ->
                 val t = text(when (m) { 0 -> s(R.string.no_limit); OTHER -> s(R.string.other); else -> shortDur(m) }, 14f, font = F.medium).apply {
                     gravity = Gravity.CENTER; setSingleLine(true); setPadding(0, dp(13), 0, dp(13))
                 }
-                fun apply(v: Int) {
-                    if (v == cur) return
-                    // con el bloqueo puesto sólo se puede apretar: un límite más corto, nunca quitarlo o alargarlo
-                    val looser = v == 0 || (cur != 0 && v > cur)
-                    if (looser && lockedGuard()) return
-                    if (looser && Parental.needed(this@MainActivity)) { askPin { apply(v) }; return }
-                    cur = v
-                    store.limits = store.limits.toMutableMap().apply { if (v == 0) remove(a.pkg) else put(a.pkg, v) }
-                    appRows.firstOrNull { it.item.pkg == a.pkg }?.let { styleRow(it) }; styleFilters()
-                    paint()
-                }
                 t.tap {
-                    if (m == OTHER) pickDuration(s(R.string.limit_for, a.name), if (cur > 0) cur else 40) { apply(it) }
-                    else apply(m)
+                    if (m == OTHER) pickDuration(s(R.string.limit_for, a.name), if (cur > 0) cur else 40) { change(it, days.toMap()) }
+                    else change(m, days.toMap())
                 }
                 cells += t
                 r.addView(t, lp(0, weight = 1f).apply { if (ci < 2) rightMargin = dp(8) })
@@ -1174,6 +1262,22 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
             addView(r, lp().apply { if (ri > 0) topMargin = dp(8) })
         }
         addView(hint, lp())
+
+        // excepciones por día: «más tiempo los sábados»
+        addView(caption(s(R.string.by_day)).apply { setPadding(dp(4), dp(24), 0, dp(4)) })
+        addView(text(s(R.string.by_day_sub), 12f, C.DIM).apply { setPadding(dp(4), 0, 0, dp(12)) })
+        val week = row().apply { background = rounded(C.SURFACE2, dpf(14)); setPadding(dp(4), dp(4), dp(4), dp(4)) }
+        val names = resources.getStringArray(R.array.day_names)
+        resources.getStringArray(R.array.day_letters).forEachIndexed { d, l ->
+            val cell = col().apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(10)); background = ripple(null, dpf(10)) }
+            val letter = text(l, 14f, font = F.medium).apply { gravity = Gravity.CENTER }
+            val value = text("", 11f, font = F.medium).apply { gravity = Gravity.CENTER; setSingleLine(true); setPadding(0, dp(4), 0, 0) }
+            cell.addView(letter, lp()); cell.addView(value, lp())
+            cell.tap { dayLimitSheet(names[d], days[d], cur) { v -> change(cur, days.toMutableMap().apply { if (v == null) remove(d) else put(d, v) }) } }
+            dayCells += letter to value
+            week.addView(cell, lp(0, weight = 1f))
+        }
+        addView(week, lp())
         paint()
 
         // sin estos permisos ni la pausa ni el límite pueden funcionar

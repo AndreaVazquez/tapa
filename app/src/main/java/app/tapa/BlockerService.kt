@@ -68,7 +68,7 @@ class BlockerService : AccessibilityService() {
         val s = Store(this)
         val now = System.currentTimeMillis()
         val guarded = pkg in s.blockedApps || (s.strict && pkg in STRICT)
-        val limitLeft = s.limits[pkg]?.let { it * 60_000L - (Usage.today(this).perApp[pkg] ?: 0L) }
+        val limitLeft = s.limitToday(pkg).takeIf { it > 0 }?.let { it * 60_000L - (Usage.today(this).perApp[pkg] ?: 0L) }
         val limitPass = s.limitPassUntil(pkg)
         val pausePass = maxOf(s.passUntil(pkg), limitPass)
 

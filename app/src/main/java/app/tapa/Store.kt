@@ -23,6 +23,9 @@ data class Schedule(val start: Int, val end: Int, val days: Int) {
     }
 }
 
+/** Día de la semana de hoy: 0 = lunes … 6 = domingo. */
+fun weekday(): Int = (java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7
+
 /** Todo el estado persistente de la app. */
 class Store(ctx: Context) {
     private val p = ctx.applicationContext.getSharedPreferences("tapa", Context.MODE_PRIVATE)
@@ -119,6 +122,47 @@ class Store(ctx: Context) {
             return o.keys().asSequence().associateWith { o.getInt(it) }
         }
         set(v) = p.edit().putString("limits", JSONObject(v as Map<*, *>).toString()).apply()
+
+    /**
+     * Excepciones por día de la semana al límite diario (day: 0 = lunes … 6 = domingo).
+     * Un 0 quiere decir «sin límite ese día». Los días sin excepción usan el límite general.
+     */
+    var limitDays: Map<String, Map<Int, Int>>
+        get() {
+            val o = JSONObject(p.getString("limitDays", "{}")!!)
+            return o.keys().asSequence().associateWith { pkg ->
+                val d = o.getJSONObject(pkg)
+                d.keys().asSequence().associate { it.toInt() to d.getInt(it) }
+            }
+        }
+        set(v) {
+            val o = JSONObject()
+            v.filterValues { it.isNotEmpty() }.forEach { (pkg, days) ->
+                o.put(pkg, JSONObject().apply { days.forEach { (d, m) -> put(d.toString(), m) } })
+            }
+            p.edit().putString("limitDays", o.toString()).apply()
+        }
+
+    /** Límite de un día concreto (0 = sin límite). */
+    fun limitOn(pkg: String, day: Int): Int = limitDays[pkg]?.get(day) ?: limits[pkg] ?: 0
+
+    fun limitToday(pkg: String): Int = limitOn(pkg, weekday())
+
+    /** Apps con límite hoy y cuántos minutos. */
+    val limitsToday: Map<String, Int>
+        get() {
+            val day = weekday()
+            val days = limitDays
+            return (limits.keys + days.keys).associateWith { days[it]?.get(day) ?: limits[it] ?: 0 }.filterValues { it > 0 }
+        }
+
+    fun hasLimit(pkg: String) = limits.containsKey(pkg) || limitDays[pkg].orEmpty().isNotEmpty()
+
+    /** Guarda el límite general (0 = ninguno) y las excepciones por día de una app. */
+    fun setLimit(pkg: String, base: Int, days: Map<Int, Int>) {
+        limits = limits.toMutableMap().apply { if (base == 0) remove(pkg) else put(pkg, base) }
+        limitDays = limitDays.toMutableMap().apply { if (days.isEmpty()) remove(pkg) else put(pkg, days) }
+    }
 
     /** Pase temporal tras la pausa consciente («abrir 10 min»). */
     fun passUntil(pkg: String) = p.getLong("pass_$pkg", 0)

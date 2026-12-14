@@ -16,7 +16,8 @@ It runs on Android and iOS, it has no accounts and no servers, and nothing you d
 | Timer: 30 min, 1 h, 2 h or custom | Yes | Yes |
 | Weekly schedules (a night schedule, for example) | Yes | Yes |
 | Breathing pause before opening an app | A 6-second breathing screen, then *Better not* or 10 minutes of use | The shield asks you to breathe; *Open* works after 6 seconds and lasts 15 minutes |
-| Daily limit per app; the key gives 15 more minutes | Yes | Yes |
+| Daily limit per app, with a different limit for any day of the week (more time on Saturdays, for example) | Yes | Yes |
+| When a limit runs out, the key gives 10 more minutes and then the limit is back; loosening a limit already used up needs the key | Yes | Yes |
 | Emergency unlock after a 10-minute wait | Yes | Yes |
 | Strict mode | While locked, no Settings and no uninstalling (not in the Google Play build) | While locked, no app can be deleted |
 | Parental control with a PIN | Yes, plus optional protection of Settings, Play Store and the installer | Yes, plus authorisation through Family Sharing |
