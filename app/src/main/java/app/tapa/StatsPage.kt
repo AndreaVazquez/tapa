@@ -151,16 +151,19 @@ class StatsPage(private val a: MainActivity, private val box: LinearLayout) {
 
     private fun pickGoal() = a.pickGoal { load() }
 
-    /** Rejilla de cifras de dos en dos: (valor, título, detalle). */
+    /**
+     * Rejilla de cifras de dos en dos: (valor, título, detalle). Todas las tarjetas miden lo mismo:
+     * la línea de detalle se reserva aunque esté vacía, y las de una fila se estiran a la más alta.
+     */
     private fun grid(items: List<Triple<String, String, String?>>) {
         items.chunked(2).forEachIndexed { ri, pair ->
             val r = a.row().apply { gravity = Gravity.TOP }
             pair.forEachIndexed { i, (v, k, sub) ->
                 val c = a.card(16)
                 c.addView(a.text(v, 22f, font = F.medium).apply { maxLines = 1 })
-                c.addView(a.text(k, 12f, C.DIM).apply { setPadding(0, a.dp(6), 0, 0) })
-                if (sub != null) c.addView(a.text(sub, 12f, C.FAINT).apply { setPadding(0, a.dp(3), 0, 0) })
-                r.addView(c, lp(0, weight = 1f).apply { if (i == 0 && pair.size > 1) rightMargin = a.dp(10) })
+                c.addView(a.text(k, 12f, C.DIM).apply { setPadding(0, a.dp(6), 0, 0); maxLines = 1 })
+                c.addView(a.text(sub ?: " ", 12f, C.FAINT).apply { setPadding(0, a.dp(3), 0, 0); maxLines = 1 })
+                r.addView(c, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { if (i == 0 && pair.size > 1) rightMargin = a.dp(10) })
             }
             if (pair.size == 1) r.addView(View(a), lp(0, weight = 1f).apply { leftMargin = a.dp(10) })
             content.addView(r, lp().apply { topMargin = a.dp(10) })
@@ -503,7 +506,7 @@ class StatsPage(private val a: MainActivity, private val box: LinearLayout) {
                 )
                 items.chunked(2).forEach { pair ->
                     val r = a.row()
-                    pair.forEachIndexed { i, (v, k) -> r.addView(cell(v, k), lp(0, weight = 1f).apply { if (i == 0) rightMargin = a.dp(8) }) }
+                    pair.forEachIndexed { i, (v, k) -> r.addView(cell(v, k), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { if (i == 0) rightMargin = a.dp(8) }) }
                     body.addView(r, lp().apply { topMargin = a.dp(8) })
                 }
 

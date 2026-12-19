@@ -229,10 +229,11 @@ private struct StatGrid: View {
     var body: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
             ForEach(items.indices, id: \.self) { i in
+                // la línea de detalle se reserva aunque esté vacía: todas las tarjetas miden lo mismo
                 Card(padding: 16) {
                     Text(items[i].0).font(.system(size: 22, weight: .medium)).foregroundStyle(C.text).lineLimit(1).minimumScaleFactor(0.6)
-                    Text(items[i].1).font(.system(size: 12)).foregroundStyle(C.dim).padding(.top, 6)
-                    if let sub = items[i].2 { Text(sub).font(.system(size: 12)).foregroundStyle(C.faint).padding(.top, 3) }
+                    Text(items[i].1).font(.system(size: 12)).foregroundStyle(C.dim).lineLimit(1).padding(.top, 6)
+                    Text(items[i].2 ?? " ").font(.system(size: 12)).foregroundStyle(C.faint).lineLimit(1).padding(.top, 3)
                 }
             }
         }
