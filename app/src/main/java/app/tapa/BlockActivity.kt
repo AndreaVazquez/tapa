@@ -127,7 +127,7 @@ class BlockActivity : Activity(), NfcAdapter.ReaderCallback {
                 titleTv.text = s(R.string.block_limit_title)
                 subTv.text = s(R.string.block_limit_sub, MainActivity.shortDur(store.limitToday(pkg)), name)
                 footTv.text = s(R.string.block_limit_foot)
-                actions.addView(button(s(R.string.close)) { store.addAvoided(); goHome() }, lp())
+                actions.addView(button(s(R.string.close)) { store.addAvoided(pkg); goHome() }, lp())
             }
             BlockerService.MODE_PIN -> {
                 // sólo el candado, pequeño: el teclado necesita el sitio
@@ -162,7 +162,7 @@ class BlockActivity : Activity(), NfcAdapter.ReaderCallback {
         ring.setLabel("", "")
         titleTv.text = s(R.string.block_still_want)
         subTv.text = q(R.plurals.block_avoided_today, store.avoidedToday)
-        actions.addView(button(s(R.string.better_not)) { store.addAvoided(); goHome() }, lp())
+        actions.addView(button(s(R.string.better_not)) { store.addAvoided(pkg); goHome() }, lp())
         actions.addView(button(s(R.string.block_open_for, appName(pkg)), Btn.GHOST) {
             store.setPass(pkg, System.currentTimeMillis() + PASS_PAUSE)
             close()

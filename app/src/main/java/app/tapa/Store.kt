@@ -88,14 +88,19 @@ class Store(ctx: Context) {
         }
 
     private fun today() = dayKey(0)
-    private fun dayKey(daysAgo: Int) = SimpleDateFormat("yyyyMMdd", Locale.ROOT)
+    fun dayKey(daysAgo: Int) = SimpleDateFormat("yyyyMMdd", Locale.ROOT)
         .format(java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, -daysAgo) }.time)
 
     val attemptsToday: Int get() = p.getInt("att_" + today(), 0)
-    fun addAttempt() {
+    fun attemptsOn(daysAgo: Int): Int = p.getInt("att_" + dayKey(daysAgo), 0)
+    /** Veces que Tapa frenó una app (también por app, para las estadísticas). */
+    fun addAttempt(pkg: String? = null) {
         val k = "att_" + today()
-        p.edit().putInt(k, p.getInt(k, 0) + 1).apply()
+        p.edit().putInt(k, p.getInt(k, 0) + 1).apply {
+            if (pkg != null) { val kp = "${k}_$pkg"; putInt(kp, p.getInt(kp, 0) + 1) }
+        }.apply()
     }
+    fun attemptsOn(daysAgo: Int, pkg: String): Int = p.getInt("att_${dayKey(daysAgo)}_$pkg", 0)
 
     /** Minutos de foco acumulados hoy (sesiones ya terminadas). */
     val focusToday: Long get() = p.getLong("focus_" + today(), 0)
@@ -178,10 +183,27 @@ class Store(ctx: Context) {
         set(v) = p.edit().putBoolean("onboarded", v).apply()
 
     val avoidedToday: Int get() = p.getInt("avoid_" + today(), 0)
-    fun addAvoided() {
+    fun avoidedOn(daysAgo: Int): Int = p.getInt("avoid_" + dayKey(daysAgo), 0)
+    /** Aperturas evitadas («Mejor no», cerrar con el límite agotado), también por app. */
+    fun addAvoided(pkg: String? = null) {
         val k = "avoid_" + today()
-        p.edit().putInt(k, p.getInt(k, 0) + 1).apply()
+        p.edit().putInt(k, p.getInt(k, 0) + 1).apply {
+            if (pkg != null) { val kp = "${k}_$pkg"; putInt(kp, p.getInt(kp, 0) + 1) }
+        }.apply()
     }
+    fun avoidedOn(daysAgo: Int, pkg: String): Int = p.getInt("avoid_${dayKey(daysAgo)}_$pkg", 0)
+
+    /** Objetivo de tiempo de pantalla al día, en minutos (0 = ninguno). */
+    var screenGoal: Int
+        get() = p.getInt("screenGoal", 0)
+        set(v) = p.edit().putInt("screenGoal", v).apply()
+
+    /**
+     * Resumen de días pasados, para que las estadísticas del mes no dependan de los pocos días
+     * de detalle que guarda Android. Clave: yyyyMMdd.
+     */
+    fun history(key: String): String? = p.getString("hist_$key", null)
+    fun saveHistory(key: String, json: String) = p.edit().putString("hist_$key", json).apply()
 
     // ── Control parental (ver Parental.kt) ──
 

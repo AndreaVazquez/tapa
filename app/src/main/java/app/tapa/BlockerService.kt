@@ -93,7 +93,7 @@ class BlockerService : AccessibilityService() {
         }
 
         // un mismo intento genera varios eventos: contamos uno cada 3 s
-        if (mode != MODE_PIN && (pkg != lastPkg || now - lastAt > 3000)) s.addAttempt()
+        if (mode != MODE_PIN && (pkg != lastPkg || now - lastAt > 3000)) s.addAttempt(pkg)
         lastPkg = pkg; lastAt = now
 
         startActivity(

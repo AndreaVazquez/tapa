@@ -21,7 +21,7 @@ It runs on Android and iOS, it has no accounts and no servers, and nothing you d
 | Emergency unlock after a 10-minute wait | Yes | Yes |
 | Strict mode | While locked, no Settings and no uninstalling (not in the Google Play build) | While locked, no app can be deleted |
 | Parental control with a PIN | Yes, plus optional protection of Settings, Play Store and the installer | Yes, plus authorisation through Family Sharing |
-| Usage: today, last 7 days, most used apps | Yes | Yes, drawn by Apple's Screen Time report |
+| Statistics by day, week and month: hours, categories, apps, unlocks, longest stretch, night-time use, a day × hour heatmap, a monthly calendar, a weekly report and a daily goal with streaks | Yes, with a detail page per app and CSV export | Yes, drawn by Apple's Screen Time report (with pickups and notifications) |
 | Home Screen widgets in a dot-matrix style | 16 widgets, 8 themes, dots or pixels | Status, quick lock, focus and Lock Screen; 7 themes |
 | Languages | English, Spanish | English, Spanish |
 

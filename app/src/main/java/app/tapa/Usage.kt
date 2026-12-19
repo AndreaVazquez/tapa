@@ -54,7 +54,7 @@ object Usage {
 
     fun range(ctx: Context, from: Long, to: Long): DayUsage {
         if (!hasPermission(ctx)) return DayUsage(emptyMap(), 0)
-        val (list, unlocks) = sessions(ctx, from, to)
+        val (list, unlocks) = sessions(ctx, from, to).let { it.first to it.second.size }
         val total = HashMap<String, Long>()
         list.forEach { total[it.pkg] = (total[it.pkg] ?: 0L) + (it.end - it.start) }
         // fuera el ruido de < 5 s
@@ -78,10 +78,16 @@ object Usage {
         return a
     }
 
-    private class Session(val pkg: String, val start: Long, val end: Long)
+    /** Tramo en primer plano de una app. */
+    class Session(val pkg: String, val start: Long, val end: Long) {
+        val length get() = end - start
+    }
 
-    /** Tramos en primer plano de cada app, sin contar Tapa, el launcher ni la barra del sistema. */
-    private fun sessions(ctx: Context, from: Long, to: Long): Pair<List<Session>, Int> {
+    /**
+     * Tramos en primer plano de cada app, sin contar Tapa, el launcher ni la barra del sistema,
+     * y las horas de cada desbloqueo.
+     */
+    fun sessions(ctx: Context, from: Long, to: Long): Pair<List<Session>, List<Long>> {
         val usm = ctx.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
         val events = usm.queryEvents(from, to)
         val e = UsageEvents.Event()
@@ -89,7 +95,7 @@ object Usage {
         val open = HashMap<String, Long>()
         val screens = HashMap<String, MutableSet<String>>()
         val out = ArrayList<Session>()
-        var unlocks = 0
+        val unlocks = ArrayList<Long>()
         fun close(k: String, at: Long) {
             screens.remove(k)
             open.remove(k)?.let { st -> out += Session(k, st, at) }
@@ -110,12 +116,14 @@ object Usage {
                     if (left.isEmpty()) close(k, e.timeStamp)
                 }
                 UsageEvents.Event.SCREEN_NON_INTERACTIVE -> open.keys.toList().forEach { close(it, e.timeStamp) }
-                UsageEvents.Event.KEYGUARD_HIDDEN -> unlocks++
+                UsageEvents.Event.KEYGUARD_HIDDEN -> unlocks += e.timeStamp
             }
         }
         open.forEach { (k, st) -> out += Session(k, st, to) }
         val launcher = launcherPackage(ctx)
-        val skip = setOf(ctx.packageName, launcher, "com.android.systemui")
+        // piezas del sistema que asoman en primer plano pero no son «usar una app»
+        val skip = setOf(ctx.packageName, launcher, "com.android.systemui", "com.google.android.permissioncontroller",
+            "com.android.permissioncontroller", "com.google.android.packageinstaller", "com.android.packageinstaller")
         return out.filter { it.pkg !in skip } to unlocks
     }
 

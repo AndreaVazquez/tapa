@@ -88,7 +88,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     private lateinit var svcValue: TextView
     private lateinit var usageValue: TextView
     private lateinit var nfcValue: TextView
-    private lateinit var usageBox: LinearLayout
+    private lateinit var stats: StatsPage
     private lateinit var appsBox: LinearLayout
     private lateinit var appsCount: TextView
     private lateinit var search: EditText
@@ -901,8 +901,7 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
     private fun buildUsage(p: LinearLayout) {
         p.addView(text(s(R.string.usage_title), 30f, font = F.medium))
         p.addView(text(s(R.string.usage_sub), 15f, C.DIM).apply { setPadding(0, dp(6), 0, 0) })
-        usageBox = col()
-        p.addView(usageBox, lp())
+        stats = StatsPage(this, p)
     }
 
     private fun loadTodayStats() {
@@ -916,112 +915,52 @@ class MainActivity : Activity(), NfcAdapter.ReaderCallback {
         }
     }
 
-    private fun loadUsage() {
-        if (!Usage.hasPermission(this)) {
-            usageBox.removeAllViews()
-            val c = card().margins(t = dp(24))
-            c.addView(icon(R.drawable.ic_chart, C.ACCENT, 28))
-            c.addView(text(s(R.string.usage_need_t), 18f, font = F.medium).apply { setPadding(0, dp(14), 0, dp(6)) })
-            c.addView(text(s(R.string.usage_need_s), 14f, C.DIM))
-            c.addView(button(s(R.string.grant_access)) { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }.margins(t = dp(18)))
-            usageBox.addView(c)
-            return
+    private fun loadUsage() = stats.load()
+
+    /** Objetivo diario de pantalla (lo usan las estadísticas). */
+    fun pickGoal(done: () -> Unit) = sheet(s(R.string.st_goal_title)) { d ->
+        addView(text(s(R.string.st_goal_help), 14f, C.DIM).apply { setPadding(0, 0, 0, dp(16)) })
+        val options = listOf(60, 90, 120, 180, 240, 300)
+        options.chunked(3).forEachIndexed { ri, chunk ->
+            val r = row()
+            chunk.forEachIndexed { ci, m ->
+                val on = store.screenGoal == m
+                r.addView(text(shortDur(m), 14f, if (on) C.BG else C.TEXT, F.medium).apply {
+                    gravity = Gravity.CENTER; setPadding(0, dp(13), 0, dp(13))
+                    background = ripple(rounded(if (on) C.TEXT else C.SURFACE2, dpf(12)), dpf(12), onLight = on)
+                    tap { store.screenGoal = m; d.dismiss(); done() }
+                }, lp(0, weight = 1f).apply { if (ci < 2) rightMargin = dp(8) })
+            }
+            addView(r, lp().apply { if (ri > 0) topMargin = dp(8) })
         }
-        thread {
-            Usage.invalidate()
-            val days = (0..6).map { Usage.day(this, it) }
-            runOnUiThread { renderUsage(days) }
-        }
+        addView(button(s(R.string.other), Btn.SECONDARY) {
+            pickDuration(s(R.string.st_goal_title), store.screenGoal.takeIf { it > 0 } ?: 150) { m -> store.screenGoal = m; d.dismiss(); done() }
+        }.margins(t = dp(16)))
+        if (store.screenGoal > 0) addView(button(s(R.string.st_goal_remove), Btn.GHOST) { store.screenGoal = 0; d.dismiss(); done() }.margins(t = dp(8)))
     }
 
-    private fun renderUsage(days: List<DayUsage>) {
-        usageBox.removeAllViews()
-        val today = days[0]; val yesterday = days[1]
-        todayUsage = today.perApp
-
-        // héroe
-        val hero = card(22).margins(t = dp(24))
-        hero.addView(caption(s(R.string.usage_today_screen)))
-        hero.addView(text(Lock.dur(today.total), 48f, font = F.light).apply { setPadding(0, dp(10), 0, dp(10)) })
-        if (yesterday.total > 0) {
-            val diff = ((today.total - yesterday.total) * 100 / yesterday.total).toInt()
-            val good = diff <= 0
-            val line = row()
-            line.addView(text("${if (diff > 0) "+" else "−"}${kotlin.math.abs(diff)} %", 14f, if (good) C.OK else C.ACCENT, F.medium))
-            line.addView(text(s(R.string.usage_vs_yesterday, Lock.dur(yesterday.total)), 14f, C.DIM))
-            hero.addView(line)
+    /** Informe en CSV (día, app, minutos, aperturas…) para compartir o guardar. */
+    fun shareCsv(days: List<DayStats>, title: String) {
+        val sb = StringBuilder("date,app,package,category,minutes,opens,unlocks_that_day\n")
+        fun q(v: String) = "\"" + v.replace("\"", "\"\"") + "\""
+        val df = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
+        days.filter { !it.empty }.sortedBy { it.start }.forEach { d ->
+            d.perApp.entries.sortedByDescending { it.value }.forEach { (pkg, ms) ->
+                sb.append(df.format(Date(d.start))).append(',').append(q(appName(pkg))).append(',').append(pkg).append(',')
+                    .append(q(Stats.categoryName(this, Stats.category(this, pkg)))).append(',').append(String.format(Locale.ROOT, "%.1f", ms / 60_000.0)).append(',')
+                    .append(d.opens[pkg] ?: "").append(',').append(d.unlocks).append('\n')
+            }
         }
-        usageBox.addView(hero)
+        val send = Intent(Intent.ACTION_SEND).setType("text/csv")
+            .putExtra(Intent.EXTRA_SUBJECT, s(R.string.st_csv_subject, title))
+            .putExtra(Intent.EXTRA_TEXT, sb.toString())
+        runCatching { startActivity(Intent.createChooser(send, s(R.string.st_export))) }
+    }
 
-        // tarjetas pequeñas
-        val grid = row().margins(t = dp(10))
-        listOf(
-            "${today.unlocks}" to s(R.string.stat_unlocks),
-            "${store.avoidedToday}" to s(R.string.stat_avoided),
-            "${store.attemptsToday}" to s(R.string.stat_stopped),
-        ).forEachIndexed { i, (v, k) ->
-            val c = card(16)
-            c.addView(text(v, 24f, font = F.medium))
-            c.addView(text(k, 12f, C.DIM).apply { setPadding(0, dp(6), 0, 0) })
-            grid.addView(c, lp(0, weight = 1f).apply { rightMargin = if (i < 2) dp(10) else 0 })
-        }
-        usageBox.addView(grid)
-
-        // semana
-        val avg = days.drop(1).filter { it.total > 0 }.map { it.total }.average().takeIf { !it.isNaN() }?.toLong() ?: 0L
-        usageBox.addView(section(s(R.string.usage_last7)))
-        val chart = card(18)
-        if (avg > 0) chart.addView(text(s(R.string.usage_avg_day, Lock.dur(avg)), 13f, C.DIM).apply { setPadding(0, 0, 0, dp(14)) })
-        val bars = row().apply { gravity = Gravity.BOTTOM }
-        val max = days.maxOf { it.total }.coerceAtLeast(1L)
-        val letters = resources.getStringArray(R.array.day_letters)
-        days.reversed().forEachIndexed { idx, d ->
-            val ago = 6 - idx
-            val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -ago) }
-            val dow = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7
-            val cv = col().apply { gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM }
-            cv.addView(text(if (d.total > 0) "%.1f".format(d.total / 3_600_000.0) else "", 10f, if (ago == 0) C.TEXT else C.FAINT).apply { gravity = Gravity.CENTER })
-            val hgt = (dp(120) * d.total / max).toInt().coerceAtLeast(dp(4))
-            val bar = View(this).apply { background = rounded(if (ago == 0) C.ACCENT else C.SURFACE2, dpf(8)) }
-            cv.addView(bar, LinearLayout.LayoutParams(dp(26), hgt).apply { topMargin = dp(6) })
-            cv.addView(text(letters[dow], 12f, if (ago == 0) C.TEXT else C.DIM, F.medium).apply { gravity = Gravity.CENTER; setPadding(0, dp(8), 0, 0) })
-            bars.addView(cv, LinearLayout.LayoutParams(0, dp(166), 1f))
-            bar.scaleY = 0f; bar.pivotY = hgt.toFloat()
-            bar.animate().scaleY(1f).setStartDelay(idx * 40L).setDuration(380).start()
-        }
-        chart.addView(bars)
-        usageBox.addView(chart)
-
-        // top apps
-        usageBox.addView(section(s(R.string.usage_top_today)))
-        val top = today.perApp.entries.sortedByDescending { it.value }.take(8)
-        val list = card(0)
-        if (top.isEmpty()) list.addView(text(s(R.string.usage_no_data), 14f, C.DIM).apply { setPadding(dp(18), dp(18), dp(18), dp(18)) })
-        val topMax = top.firstOrNull()?.value ?: 1L
-        val limits = store.limitsToday
-        val icons = apps.associate { it.pkg to it.icon }
-        top.forEachIndexed { i, (pkg, ms) ->
-            if (i > 0) list.addView(divider().margins(l = dp(70)))
-            val r = row().apply { setPadding(dp(18), dp(14), dp(18), dp(14)); background = ripple(null, dpf(22)) }
-            r.addView(ImageView(this).apply { setImageDrawable(icons[pkg] ?: appIcon(pkg)) }, LinearLayout.LayoutParams(dp(36), dp(36)).apply { rightMargin = dp(16) })
-            val cc = col()
-            val line = row()
-            line.addView(text(appName(pkg), 15f), lp(0, weight = 1f))
-            val lim = limits[pkg]
-            val over = lim != null && ms >= lim * 60_000L
-            line.addView(text(Lock.dur(ms) + (lim?.let { " / $it min" } ?: ""), 13f, if (over) C.ACCENT else C.DIM, F.medium))
-            cc.addView(line)
-            val track = row().apply { background = rounded(C.SURFACE2, dpf(3)) }
-            track.addView(View(this).apply { background = rounded(if (over) C.ACCENT else C.TEXT, dpf(3)) }, LinearLayout.LayoutParams(0, dp(5), ms.toFloat() / topMax))
-            track.addView(View(this), LinearLayout.LayoutParams(0, dp(5), 1f - ms.toFloat() / topMax))
-            cc.addView(track, lp().apply { topMargin = dp(10) })
-            r.addView(cc, lp(0, weight = 1f))
-            r.tap { apps.firstOrNull { it.pkg == pkg }?.let { appSheet(it) } }
-            list.addView(r)
-        }
-        usageBox.addView(list)
-        usageBox.addView(text(s(R.string.usage_tap_app), 12f, C.FAINT).apply { setPadding(dp(4), dp(12), 0, 0) })
-        usageBox.fadeIn()
+    /** Abre las reglas de una app (desde la ficha de estadísticas). */
+    fun openRules(pkg: String) {
+        val item = apps.firstOrNull { it.pkg == pkg } ?: AppItem(pkg, appName(pkg), appIcon(pkg))
+        appSheet(item)
     }
 
     // ═════════════════════ APPS ═════════════════════

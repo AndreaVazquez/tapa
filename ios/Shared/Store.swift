@@ -119,6 +119,10 @@ final class Store {
     var attemptsToday: Int { d.integer(forKey: "att_" + Store.dayKey()) }
     func addAttempt() { let k = "att_" + Store.dayKey(); d.set(d.integer(forKey: k) + 1, forKey: k) }
     var avoidedToday: Int { d.integer(forKey: "avoid_" + Store.dayKey()) }
+    func attemptsOn(_ daysAgo: Int) -> Int { d.integer(forKey: "att_" + Store.dayKey(daysAgo)) }
+    func avoidedOn(_ daysAgo: Int) -> Int { d.integer(forKey: "avoid_" + Store.dayKey(daysAgo)) }
+    /// Objetivo de tiempo de pantalla al día, en minutos (0 = ninguno). Lo lee también el informe.
+    var screenGoal: Int { get { d.integer(forKey: "screenGoal") } set { d.set(newValue, forKey: "screenGoal") } }
     func addAvoided() { let k = "avoid_" + Store.dayKey(); d.set(d.integer(forKey: k) + 1, forKey: k) }
 
     /// Límites agotados hoy (ids de LimitRule).

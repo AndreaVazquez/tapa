@@ -5,29 +5,83 @@ import SwiftUI
 
 // ═══════════ Uso ═══════════
 
-/// Screen Time no deja que la app lea el uso: lo pinta la extensión TapaReport dentro de esta vista.
+/// Tiempo de uso no deja que la app lea el uso: lo pinta la extensión TapaReport dentro de esta vista.
 struct UsageView: View {
     @EnvironmentObject var model: Model
+    @State private var mode = 0
+    @State private var goalSheet = false
+    /// Cambia al tocar el objetivo para que el informe se vuelva a pintar con él.
+    @State private var version = 0
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(L("Your usage")).font(.system(size: 30, weight: .medium)).foregroundStyle(C.text)
-                Text(L("What gets measured gets changed")).font(.system(size: 15)).foregroundStyle(C.dim).padding(.top, 6)
-                if model.authorized {
-                    DeviceActivityReport(.usage, filter: ReportFilter.week).frame(minHeight: 900)
-                } else {
-                    Card(padding: 18) {
-                        Image(systemName: "chart.bar").font(.system(size: 24)).foregroundStyle(C.accent)
-                        Text(L("See where your time goes")).font(.system(size: 18, weight: .medium)).foregroundStyle(C.text).padding(.top, 14)
-                        Text(L("Allow Screen Time. Everything stays on your iPhone.")).font(.system(size: 14)).foregroundStyle(C.dim).padding(.top, 6)
-                        BigButton(label: L("Allow")) { Task { await model.requestAuthorization() } }.padding(.top, 18)
+        VStack(alignment: .leading, spacing: 0) {
+            Text(L("Your usage")).font(.system(size: 30, weight: .medium)).foregroundStyle(C.text)
+            Text(L("What gets measured gets changed")).font(.system(size: 15)).foregroundStyle(C.dim).padding(.top, 6)
+            if model.authorized {
+                Segmented(labels: [L("Day"), L("Week"), L("Month")], selected: $mode).padding(.top, 20)
+                Button { goalSheet = true } label: {
+                    let g = Store.shared.screenGoal
+                    Text(g > 0 ? L("Daily goal: %@", Fmt.shortDur(g)) : L("Set a daily goal"))
+                        .font(.system(size: 14, weight: .medium)).foregroundStyle(C.accent)
+                }
+                .padding(.top, 12).padding(.horizontal, 4)
+                Group {
+                    switch mode {
+                    case 0: DeviceActivityReport(.day, filter: ReportFilter.day)
+                    case 1: DeviceActivityReport(.week, filter: ReportFilter.week)
+                    default: DeviceActivityReport(.month, filter: ReportFilter.month)
                     }
-                    .padding(.top, 24)
+                }
+                .id("\(mode)-\(version)")
+                .frame(maxHeight: .infinity)
+            } else {
+                Card(padding: 18) {
+                    Image(systemName: "chart.bar").font(.system(size: 24)).foregroundStyle(C.accent)
+                    Text(L("See where your time goes")).font(.system(size: 18, weight: .medium)).foregroundStyle(C.text).padding(.top, 14)
+                    Text(L("Allow Screen Time. Everything stays on your iPhone.")).font(.system(size: 14)).foregroundStyle(C.dim).padding(.top, 6)
+                    BigButton(label: L("Allow")) { Task { await model.requestAuthorization() } }.padding(.top, 18)
+                }
+                .padding(.top, 24)
+                Spacer()
+            }
+        }
+        .padding(.horizontal, 20).padding(.top, 16)
+        .background(C.bg)
+        .sheet(isPresented: $goalSheet) { GoalSheet { version += 1 } }
+    }
+}
+
+/// Objetivo diario de pantalla: el informe lo compara con cada día y cuenta las rachas.
+struct GoalSheet: View {
+    var onChange: () -> Void
+    @Environment(\.dismiss) private var dismiss
+    private let options = [60, 90, 120, 180, 240, 300]
+
+    var body: some View {
+        SheetBox(title: L("Daily screen-time goal")) {
+            Text(L("Tapa compares each day with it and counts how many days in a row you stay under it.")).font(.system(size: 14)).foregroundStyle(C.dim).padding(.bottom, 16)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+                ForEach(options, id: \.self) { m in
+                    let on = Store.shared.screenGoal == m
+                    Button { pick(m) } label: {
+                        Text(Fmt.shortDur(m)).font(.system(size: 14, weight: .medium)).foregroundStyle(on ? C.bg : C.text)
+                            .frame(maxWidth: .infinity).padding(.vertical, 13)
+                            .background(on ? C.text : C.surface2, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 40)
+            if Store.shared.screenGoal > 0 {
+                BigButton(label: L("Remove goal"), style: .ghost) { pick(0) }.padding(.top, 16)
+            }
         }
-        .background(C.bg)
+        .presentationDetents([.medium])
+    }
+
+    private func pick(_ m: Int) {
+        Store.shared.screenGoal = m
+        onChange()
+        dismiss()
     }
 }
 

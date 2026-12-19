@@ -51,3 +51,15 @@ struct WTheme: Identifiable, Hashable {
 
     static func get(_ id: String?) -> WTheme { all.first { $0.id == id } ?? all[0] }
 }
+
+extension Color {
+    /// Mezcla con otro color (t = 0 → este, t = 1 → el otro). Color.mix sólo existe desde iOS 18.
+    func blended(with other: Color, by t: Double) -> Color {
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        UIColor(self).getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        UIColor(other).getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        let k = CGFloat(min(max(t, 0), 1))
+        return Color(.sRGB, red: Double(r1 + (r2 - r1) * k), green: Double(g1 + (g2 - g1) * k), blue: Double(b1 + (b2 - b1) * k))
+    }
+}

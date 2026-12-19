@@ -21,7 +21,7 @@ Funciona en Android y en iOS, no tiene cuentas ni servidores y nada de lo que ha
 | Desbloqueo de emergencia tras 10 minutos de espera | Sí | Sí |
 | Modo estricto | Mientras está bloqueado, ni Ajustes ni desinstalar (no está en la versión de Google Play) | Mientras está bloqueado no se puede borrar ninguna app |
 | Control parental con PIN | Sí, y opcionalmente protege Ajustes, Play Store y el instalador | Sí, y se puede autorizar con En familia |
-| Uso: hoy, últimos 7 días y apps más usadas | Sí | Sí, en el informe de Tiempo de uso de Apple |
+| Estadísticas por día, semana y mes: horas, categorías, apps, desbloqueos, rato más largo, uso nocturno, mapa de calor día × hora, calendario del mes, informe semanal y objetivo diario con rachas | Sí, con ficha de cada app y exportación a CSV | Sí, en el informe de Tiempo de uso de Apple (con veces que lo coges y notificaciones) |
 | Widgets de matriz de puntos | 16 widgets, 8 temas, puntos o píxeles | Estado, bloqueo rápido, foco y pantalla de bloqueo; 7 temas |
 | Idiomas | Español, inglés | Español, inglés |
 
